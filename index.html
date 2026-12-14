@@ -299,6 +299,14 @@
     .source-list { margin-top: 15px; padding-top: 14px; border-top: 1px solid #ececef; }
     .source-item { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; color: #60656f; font-size: 11px; }
     .source-item b { color: var(--ink); }
+    .kite-demo-note a, .reference-grid a { color: inherit; text-underline-offset: .2em; }
+    .reference-gallery { margin-top: 40px; scroll-margin-top: 95px; }
+    .reference-gallery h2 { margin: 0; font-size: 22px; }
+    .reference-gallery p { margin: 6px 0 18px; color: var(--muted); font-size: 13px; }
+    .reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; gap: 20px; }
+    .reference-grid > div { min-width: 0; }
+    .reference-grid > div > a { display: inline-block; margin-top: 6px; font-size: 12px; }
+    html[data-theme="dark"] .reference-gallery p, html[data-theme="dark"] .kite-demo-note a { color: #c0c4ce; }
 
     html[data-theme="dark"] { color-scheme: dark; }
     html[data-theme="dark"] body { color: #e5e5e5; background: #1a1a1a; }
@@ -434,7 +442,7 @@
   </header>
 
   <main class="shell">
-    <p class="kite-demo-note">Kite · 交互展示 <span>用原创示意图体验选题筛选与详情。</span></p>
+    <p class="kite-demo-note">Kite · 交互展示 <a href="#temporary-images">查看临时图片</a></p>
     <section class="feature-hero" aria-labelledby="featureTitle">
       <img class="feature-hero-image" src="assets/hero/korea-winter-2026.png" alt="冬季彩妆专题的原创色彩示意">
       <div class="feature-content">
@@ -556,6 +564,43 @@
       </article>
     </section>
     <div class="empty" id="emptyState"><b>没有符合当前条件的骨架内容</b><br><small>试试清除搜索词或切换地区</small></div>
+    <section class="reference-gallery" id="temporary-images" aria-labelledby="temporaryImagesHeading">
+      <h2 id="temporaryImagesHeading">临时图片</h2>
+      <p>Pinterest · 31 张视觉参考 · 地区待判定</p>
+      <div class="reference-grid">
+        <div><a href="https://www.pinterest.com/pin/806848089537712190/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 01"></a><a href="https://www.pinterest.com/pin/806848089537712190/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 01 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/776308054565242337/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 02"></a><a href="https://jp.pinterest.com/pin/776308054565242337/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 02 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/606508274853406673/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 03"></a><a href="https://kr.pinterest.com/pin/606508274853406673/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 03 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/878553839818474051/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 04"></a><a href="https://in.pinterest.com/pin/878553839818474051/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 04 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/763360205624388906/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 05"></a><a href="https://jp.pinterest.com/pin/makeup--763360205624388906/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 05 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/987766130790594597/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 06"></a><a href="https://www.pinterest.com/pin/987766130790594597/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 06 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/6403624466890361/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 07"></a><a href="https://ph.pinterest.com/pin/6403624466890361/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 07 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/867294840766267601/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 08"></a><a href="https://jp.pinterest.com/pin/867294840766267601/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 08 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/716142778295623569/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 09"></a><a href="https://in.pinterest.com/pin/716142778295623569/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 09 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/885731451717436745/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 10"></a><a href="https://www.pinterest.com/pin/885731451717436745/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 10 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/1122874119610820592/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 11"></a><a href="https://www.pinterest.com/pin/1122874119610820592/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 11 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/860539441359608642/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 12"></a><a href="https://ca.pinterest.com/pin/860539441359608642/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 12 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/730990583311862769/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 13"></a><a href="https://jp.pinterest.com/pin/730990583311862769/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 13 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/794885403027295639/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 14"></a><a href="https://www.pinterest.com/pin/794885403027295639/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 14 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/1113303970416435512/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 15"></a><a href="https://in.pinterest.com/beauty-pin/cool-tone-make-up-korean--1113303970416435512/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 15 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/259871840994073412/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 16"></a><a href="https://jp.pinterest.com/pin/259871840994073412/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 16 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/835699274650201172/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 17"></a><a href="https://in.pinterest.com/pin/835699274650201172/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 17 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/889531363922229015/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 18"></a><a href="https://in.pinterest.com/pin/889531363922229015/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 18 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/857654322820377786/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 19"></a><a href="https://jp.pinterest.com/pin/857654322820377786/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 19 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/4081455908182644/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 20"></a><a href="https://www.pinterest.com/pin/4081455908182644/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 20 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/811703532865830556/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 21"></a><a href="https://jp.pinterest.com/pin/811703532865830556/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 21 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/478929741643340462/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 22"></a><a href="https://in.pinterest.com/pin/478929741643340462/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 22 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/301530137572553968/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 23"></a><a href="https://www.pinterest.com/pin/301530137572553968/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 23 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/400327854403525306/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 24"></a><a href="https://in.pinterest.com/pin/400327854403525306/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 24 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/889531363922229024/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 25"></a><a href="https://at.pinterest.com/pin/889531363922229024/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 25 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/454089574947231645/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 26"></a><a href="https://www.pinterest.com/pin/454089574947231645/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 26 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/996562223790689813/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 27"></a><a href="https://jp.pinterest.com/pin/996562223790689813/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 27 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/467248530118248932/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 28"></a><a href="https://www.pinterest.com/pin/467248530118248932/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 28 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/767160117820266861/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 29"></a><a href="https://in.pinterest.com/pin/767160117820266861/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 29 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/393431717473721051/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 30"></a><a href="https://tr.pinterest.com/pin/393431717473721051/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 30 ↗</a></div>
+        <div><a href="https://www.pinterest.com/pin/486951778482271902/" data-pin-do="embedPin" data-pin-terse="true" aria-label="在 Pinterest 查看参考图 31"></a><a href="https://in.pinterest.com/pin/486951778482271902/" rel="noopener noreferrer" target="_blank">在 Pinterest 查看参考图 31 ↗</a></div>
+      </div>
+    </section>
   </main>
 
   <aside class="config-panel" id="configPanel">
@@ -605,6 +650,7 @@
   </div>
   <div class="toast" id="toast">已完成</div>
 
+  <script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
   <script src="pinterest_email_data.js"></script>
   <script>
     const state = { market: 'all', region: 'all', material: 'effect', ratio: 'all', query: '', queryLabel: '', topic: 'all', savedOnly: false };
