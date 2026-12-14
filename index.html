@@ -357,7 +357,7 @@
     html[data-theme="dark"] .detail-module p,
     html[data-theme="dark"] .detail-pair { color: #b5b5b5; }
     html[data-theme="dark"] .detail-pair { border-color: #333; }
-    html[data-theme="dark"] .detail-pair b { color: #e5e5e5; }
+    html[data-theme="dark"] .detail-pair b, html[data-theme="dark"] .detail-pair a { color: #e5e5e5; }
     html[data-theme="dark"] .detail-chips span { color: #b5b5b5; background: #2a2a2a; }
     html[data-theme="dark"] .risk-low { color: #34d399; background: rgba(16,185,129,.12); }
     html[data-theme="dark"] .risk-medium { color: #f59e0b; background: rgba(245,158,11,.12); }
@@ -445,7 +445,7 @@
         <div class="feature-meta" aria-label="专题标签"><span>粉透腮红</span><span>水光肤感</span><span>清亮糖果色</span></div>
         <div class="feature-actions">
           <button class="feature-primary" id="featureExploreButton" type="button">查看专题图片 →</button>
-          <button class="feature-source" id="featureSourceButton" type="button">查看主图信息</button>
+          <button class="feature-source" id="featureSourceButton" type="button">查看原文来源</button>
         </div>
       </div>
       <nav class="region-dock" aria-label="按地区浏览">
@@ -509,8 +509,14 @@
       <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4" data-search="粉蓝蝴蝶腮红妆 国内 特效设计 3:4"><div class="visual photo"><img src="assets/domestic/domestic-08.png" alt="国内审美参考图 8"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>粉蓝蝴蝶腮红妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
       <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4" data-search="松弛高髻粉调妆 国内 特效设计 3:4"><div class="visual photo"><img src="assets/domestic/domestic-09.png" alt="国内审美参考图 9"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>松弛高髻粉调妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
 
-      <article class="card" data-feature-cover="true" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-source-label="Pinterest · 视觉参考" data-source-account="原始账号待补" data-evidence-status="视觉参考" data-evidence-note="Pinterest 原图经人像抠图与背景延展生成首图；原始 Pin 链接及授权状态待补。" data-search="2026 겨울 메이크업 트렌드 韩国 2026 冬季 彩妆 趋势 粉透腮红 水光肤感 糖果色 Pinterest">
-        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="韩国2026冬季彩妆专题主图"><span class="art-label">Pinterest 视觉参考</span><button class="bookmark">♡</button></div>
+      <article class="card" data-feature-cover="true" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-source-platform="Naver Blog"
+        data-source-url="https://m.blog.naver.com/pilabin_/224481854688"
+        data-source-title="2026 겨울 메이크업 트렌드 5가지｜요즘 유행하는 블러셔부터 립까지"
+        data-source-account="pilabin_"
+        data-source-collected-at="2026-11-23"
+        data-evidence-status="历史调研参考"
+        data-evidence-note="韩国冬季彩妆调研收录的公开文章。页面配图为 Kite 原创示意。" data-search="2026 겨울 메이크업 트렌드 韩国 2026 冬季 彩妆 趋势 粉透腮红 水光肤感 糖果色 Naver">
+        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="冬季彩妆专题原创色彩示意"><span class="art-label">原创示意</span><button class="bookmark">♡</button></div>
         <div class="card-body"><div class="meta"><span class="tag region">韩国</span><span class="tag">风格妆</span><span class="tag evidence">视觉参考</span></div><h3>冬季粉透彩妆参考</h3><p lang="ko">2026 겨울 메이크업 트렌드</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
       </article>
       <article class="card" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-search="물광 쿨톤 아이돌 메이크업 水光冷调爱豆妆 韩国 妆容 滤镜">
@@ -557,7 +563,10 @@
     <label class="config-row"><span>更新频率</span><select><option>每日</option><option>每周</option><option>自定义</option></select></label>
     <label class="config-row"><span>更新时间</span><input type="time" value="08:00"></label>
     <label class="config-row"><span>翻译语言</span><select><option>简体中文</option><option>English</option></select></label>
-    <div class="source-list"><b style="font-size:12px">当前市场信息源</b><div class="source-item"><span><b>小红书</b><br>网页 / 国内审美</span><span>每次 20 条</span></div><div class="source-item"><span><b>美图趋势</b><br>网站 / 工具趋势</span><span>每次 10 条</span></div></div>
+    <div class="source-list">
+      <b style="font-size:12px">历史来源样本</b>
+      <div class="source-item"><span><b>Naver Blog</b><br>韩国冬季彩妆</span><span>2 篇原文</span></div>
+    </div>
   </aside>
 
   <div class="overlay" id="detailOverlay">
@@ -580,7 +589,11 @@
         </div>
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="source" hidden>
-          <section class="detail-module"><h4>图片来源</h4><div class="detail-pair"><span>来源平台</span><b id="detailSourcePlatform">Naver Blog</b></div><div class="detail-pair"><span>原始链接</span><a id="detailSourceLink" href="#" target="_blank" rel="noreferrer">原始链接待接入</a></div><div class="detail-pair"><span>发布账号</span><b id="detailSourceAccount">账号待接入</b></div><div class="detail-pair"><span id="detailSourceTitleLabel">原始标题</span><b id="detailSourceTitle">物料标题待接入</b></div><div class="detail-pair"><span id="detailSourceMailSubjectLabel">邮件主题</span><b id="detailSourceMailSubject">-</b></div><div class="detail-pair"><span>收录日期</span><b id="detailSourceReceived">2026-11-04</b></div><div class="detail-pair"><span>证据状态</span><b id="detailSourceEvidence">视觉参考</b></div><div class="detail-pair"><span>证据说明</span><b id="detailSourceEvidenceNote">来源待接入</b></div></section>
+          <section class="detail-module"><h4 id="detailSourceHeading">来源记录</h4><div class="detail-pair"><span>来源平台</span><b id="detailSourcePlatform">Naver Blog</b></div><div class="detail-pair"><span>原始链接</span><a id="detailSourceLink" href="#" target="_blank" rel="noreferrer">原始链接待接入</a></div><div class="detail-pair"><span>发布账号</span><b id="detailSourceAccount">账号待接入</b></div><div class="detail-pair"><span id="detailSourceTitleLabel">原始标题</span><b id="detailSourceTitle">物料标题待接入</b></div><div class="detail-pair"><span id="detailSourceMailSubjectLabel">邮件主题</span><b id="detailSourceMailSubject">-</b></div><div class="detail-pair"><span>收录日期</span><b id="detailSourceReceived">2026-11-04</b></div><div class="detail-pair"><span>证据状态</span><b id="detailSourceEvidence">视觉参考</b></div><div class="detail-pair"><span>证据说明</span><b id="detailSourceEvidenceNote">来源待接入</b></div></section>
+          <section class="detail-module" id="winterRelatedSource" hidden>
+            <h4>同一专题的相关阅读</h4>
+            <div class="detail-pair"><span>Naver Blog</span><a lang="ko" href="https://m.blog.naver.com/replain/224469298590" target="_blank" rel="noopener noreferrer">2026 겨울 메이크업 트렌드 총정리, 올해 유행하는 립·블러셔·아이 메이크업 ↗</a></div>
+          </section>
         </div>
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="copy" hidden>
@@ -806,14 +819,6 @@
       info.append(purpose);
       body.append(info);
     });
-    function updateSourceList() {
-      const sourceList = document.querySelector('.source-list');
-      if (sourceList) sourceList.innerHTML = state.market === 'domestic'
-        ? '<b style="font-size:12px">当前市场信息源</b><div class="source-item"><span><b>小红书</b><br>网页 / 国内审美</span><span>每次 20 条</span></div><div class="source-item"><span><b>美图趋势</b><br>网站 / 工具趋势</span><span>每次 10 条</span></div>'
-        : state.market === 'international'
-          ? '<b style="font-size:12px">当前市场信息源</b><div class="source-item"><span><b>Naver / Yahoo Japan</b><br>日韩地区</span><span>各 20 条</span></div><div class="source-item"><span><b>Instagram / TikTok</b><br>欧美及跨地区</span><span>各 15 条</span></div><div class="source-item"><span><b>Pinterest</b><br>推荐邮件 / 视觉参考</span><span>'+emailItems.length+' 条</span></div>'
-        : '<b style="font-size:12px">当前市场信息源</b><div class="source-item"><span><b>国内来源</b><br>小红书 / 美图趋势</span><span>待配置</span></div><div class="source-item"><span><b>国际来源</b><br>Naver / Yahoo Japan / Instagram</span><span>待配置</span></div><div class="source-item"><span><b>Pinterest</b><br>推荐邮件 / 视觉参考</span><span>'+emailItems.length+' 条</span></div>';
-    }
     function filterCards() {
       let count = 0;
       cards.forEach(card => {
@@ -846,7 +851,6 @@
       if (countryFilter) countryFilter.value = state.region;
       document.getElementById('materialFilter').value = state.material;
       syncFeatureControls();
-      updateSourceList();
     }
     document.querySelectorAll('.category-item[data-category]').forEach(btn => btn.onclick = () => {
       const category = btn.dataset.category;
@@ -877,25 +881,30 @@
       const title = card.querySelector('h3')?.textContent || '选题';
       const region = card.dataset.region || '地区待补';
       const displayRegion = formatRegion(region);
-      const sourceLabel = card.dataset.sourceLabel || '来源待接入';
-      const sourcePlatform = card.dataset.sourceUrl ? 'Pinterest' : 'Kite · 原创示意';
+      const isPinterest = card.dataset.emailCard === 'true';
+      const hasArticle = Boolean(card.dataset.sourcePlatform);
+      const sourcePlatform = card.dataset.sourcePlatform || (isPinterest ? 'Pinterest' : 'Kite · 原创示意');
+      document.getElementById('detailSourceHeading').textContent = hasArticle ? '专题原文' : '来源记录';
+      document.getElementById('winterRelatedSource').hidden = card.dataset.featureCover !== 'true';
       const localKeywords = card.dataset.originalText || { '韩国': '물광 쿨톤 아이돌 메이크업', '日本': '透明感 メイク ソフトフォーカス', '欧美': 'natural skin dimensional contour', '中国大陆': '清透桃粉 近景直播妆' }[region] || title;
       document.getElementById('detailTitle').textContent = title;
       document.getElementById('detailRegion').textContent = displayRegion;
       document.getElementById('detailLocalKeywords').textContent = localKeywords;
       document.getElementById('detailSourcePlatform').textContent = sourcePlatform;
-      const isPinterest = Boolean(card.dataset.sourceUrl);
       document.getElementById('detailSourceTitleLabel').textContent = isPinterest ? 'Pin 标题' : '原始标题';
-      document.getElementById('detailSourceTitle').textContent = card.dataset.originalText || (isPinterest ? '未提供（页面使用编号）' : title);
+      document.getElementById('detailSourceTitle').textContent = card.dataset.sourceTitle || card.dataset.originalText || (isPinterest ? '未提供（页面使用编号）' : title);
       document.getElementById('detailSourceMailSubjectLabel').style.display = isPinterest ? '' : 'none';
       document.getElementById('detailSourceMailSubject').style.display = isPinterest ? '' : 'none';
       document.getElementById('detailSourceMailSubject').textContent = isPinterest ? (card.dataset.emailSubject || '-') : '';
       const sourceLink = document.getElementById('detailSourceLink');
-      sourceLink.textContent = card.dataset.sourceUrl || '原始链接待接入';
-      sourceLink.href = card.dataset.sourceUrl || '#';
-      sourceLink.style.pointerEvents = card.dataset.sourceUrl ? 'auto' : 'none';
+      sourceLink.textContent = card.dataset.sourceUrl ? '打开原文 ↗' : '—';
+      if (card.dataset.sourceUrl) {
+        sourceLink.href = card.dataset.sourceUrl;
+      } else {
+        sourceLink.removeAttribute('href');
+      }
       document.getElementById('detailSourceAccount').textContent = card.dataset.sourceAccount || '账号待接入';
-      document.getElementById('detailSourceReceived').textContent = formatEmailTime(card.dataset.emailReceivedAt) || '收录日期待接入';
+      document.getElementById('detailSourceReceived').textContent = card.dataset.sourceCollectedAt || formatEmailTime(card.dataset.emailReceivedAt) || '—';
       document.getElementById('detailSourceEvidence').textContent = card.dataset.evidenceStatus || '待验证';
       document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || '来源待接入';
       activateDetailTab('analysis');
