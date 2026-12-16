@@ -137,7 +137,7 @@
       display: flex;
       gap: 16px;
       align-items: start;
-      min-height: 930px;
+      min-height: 0;
     }
     .masonry-column { display: flex; min-width: 0; flex: 1 1 0; flex-direction: column; gap: 16px; }
     .card { position: relative; display: block; overflow: visible; margin: 0; border: 0; border-radius: 18px; background: #fff; box-shadow: none; break-inside: avoid; -webkit-column-break-inside: avoid; transition: opacity 150ms ease; }
@@ -409,6 +409,16 @@
       .masonry { display: block; }
       .masonry-column { margin-bottom: 16px; }
     }
+    .pin-visual { display: grid; place-items: center; min-width: 0; }
+    .pin-visual > span[class*="_embed_pin"], .pin-visual > a[class*="_embed_pin"] { min-width: 0!important; max-width: 100%!important; }
+    .pin-fallback { display: grid; min-height: 150px; width: 100%; padding: 12px; place-items: center; color: var(--ink); text-align: center; }
+    .portfolio-detail { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-weight: inherit; }
+    .portfolio-detail:hover { text-decoration: underline; }
+    #placeholderGrid { columns: 5; column-gap: 16px; margin-top: 16px; }
+    #placeholderGrid img { display: block; width: 100%; height: auto; margin-bottom: 16px; border-radius: 18px; break-inside: avoid; }
+    #placeholderGrid[hidden], #detailPin[hidden], #detailDownload[hidden] { display: none; }
+    @media (max-width: 980px) { #placeholderGrid { columns: 2; } }
+    @media (max-width: 560px) { #placeholderGrid { columns: 1; } }
   </style>
   <meta name="description" content="Kite：探索地区审美与视觉选题的交互展示。" />
   <meta name="theme-color" content="#f5f6fa" />
@@ -433,15 +443,14 @@
   </header>
 
   <main class="shell">
-    <p class="kite-demo-note">Kite · 交互展示</p>
     <section class="feature-hero" aria-labelledby="featureTitle">
-      <img class="feature-hero-image" src="assets/hero/korea-winter-2026.png" alt="冬季彩妆专题的原创色彩示意">
+      <img class="feature-hero-image" src="assets/hero/korea-winter-2026.png" alt="韩国清透妆专题的抽象色彩示意">
       <div class="feature-content">
         <span class="feature-kicker">定时搜寻海外审美趋势，打造流行视觉效果</span>
-        <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看冬季彩妆专题示例">
-          <h1 class="feature-title" id="featureTitle">冬季彩妆<br>视觉专题</h1>
+        <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看韩国清透妆专题">
+          <h1 class="feature-title" id="featureTitle">🇰🇷 韩国清透妆<br>视觉参考</h1>
         </button>
-        <div class="feature-meta" aria-label="专题标签"><span>粉透腮红</span><span>水光肤感</span><span>清亮糖果色</span></div>
+        <div class="feature-meta" aria-label="专题标签"><span>清透底妆</span><span>水光肤感</span><span>柔棕眼妆</span></div>
         <div class="feature-actions">
           <button class="feature-primary" id="featureExploreButton" type="button">查看专题图片 →</button>
           <button class="feature-source" id="featureSourceButton" type="button">查看原文来源</button>
@@ -475,85 +484,134 @@
       <select class="filter-select" id="countryFilter" aria-label="地区"><option value="all">地区：全部</option><option>中国大陆</option><option>韩国</option><option>日本</option><option>越南</option><option>待判定</option><option>台湾</option><option>港澳</option><option>印度尼西亚</option><option>泰国</option><option>土耳其</option><option>阿拉伯语地区</option><option>英语地区</option></select>
       <select class="filter-select" id="materialFilter" aria-label="素材类型"><option value="all">素材类型：全部</option><option value="effect">美颜特效</option><option value="ad">广告宣传</option><option value="unclassified">待分类</option></select>
       <select class="filter-select" id="ratioFilter" aria-label="图片比例"><option value="all">自动</option><option value="9:16">9:16</option><option value="2:3">2:3</option><option value="3:4">3:4</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option></select>
-      <div class="filter-spacer"></div><span class="result-note">共 <b id="resultCount">6</b> 条</span>
+      <div class="filter-spacer"></div><span class="result-note">共 <b id="resultCount">17</b> 条</span>
     </section>
 
     <div class="section-head"><h2 class="section-title">今日新增与精选</h2><span class="legend">同一更新批次内采用稳定随机顺序 · 下次更新前不变化</span></div>
     <section class="masonry" id="cardGrid">
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="清透桃粉直播妆 妆容 美妆 近景直播">
-        <div class="visual photo"><img src="assets/domestic/domestic-01.png" alt="国内审美参考图 1"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">风格妆</span><span class="tag evidence">待验证</span></div><h3>清透桃粉直播妆</h3><p>近景直播中的轻盈妆感方向，可转化为风格妆与局部美妆组合。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="CN02" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/963911126514346941/" data-source-title=""
+        data-original-text="清透妆" data-evidence-status="视觉参考" data-search="清透妆容参考 中国大陆 Pinterest 清透妆">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/963911126514346941/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="多人同步庆祝动效 团播 动画 特效 互动动作">
-        <div class="visual photo"><img src="assets/domestic/domestic-02.png" alt="国内审美参考图 2"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">动画特效</span><span class="tag evidence">视觉参考</span></div><h3>多人同步庆祝动效</h3><p>为团播同步动作与打赏反馈准备的动效结构示意。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P06" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/302093087527704090/" data-source-title="Soft face claims | Olive makeup, Sweet makeup, Face aesthetic"
+        data-original-text="핀터레스트 글래스 스킨 메이크업" data-evidence-status="视觉参考" data-search="水光冷调妆 韩国 Pinterest 핀터레스트 글래스 스킨 메이크업">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/302093087527704090/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">水光冷调妆</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="柔光胶片夜景滤镜 滤镜 灯光 娱乐直播">
-        <div class="visual photo"><img src="assets/domestic/domestic-03.png" alt="国内审美参考图 3"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">滤镜</span><span class="tag evidence">待验证</span></div><h3>柔光胶片夜景滤镜</h3><p>针对室内弱光与霓虹背景的画面气氛探索。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P24" data-market="international" data-region="日本" data-material="effect" data-ratio="3:4"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/593560425908578144/" data-source-title="Himekaji pfp | Coquette instagram highlights, Himekaji hair, Japanese idol"
+        data-original-text="ツヤ肌 メイク画像 ピンタレスト" data-evidence-status="视觉参考" data-search="光泽肌参考 日本 Pinterest ツヤ肌 メイク画像 ピンタレスト">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/593560425908578144/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">光泽肌参考</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="星光欢迎入场特效 动画 直播 互动">
-        <div class="visual photo"><img src="assets/domestic/domestic-04.png" alt="国内审美参考图 4"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">氛围特效</span><span class="tag evidence">视觉参考</span></div><h3>星光欢迎入场特效</h3><p>用于欢迎新观众或嘉宾入场的轻量氛围反馈。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P26" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/761249143269326730/" data-source-title="Ulzzang | Dễ thương, Instagram, Girl xinh"
+        data-original-text="trang điểm trong trẻo makeup Pinterest.com" data-evidence-status="视觉参考" data-search="清透妆容参考 越南 Pinterest trang điểm trong trẻo makeup Pinterest.com">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/761249143269326730/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="复古港风轮廓光 滤镜 灯光 直播">
-        <div class="visual photo"><img src="assets/domestic/domestic-05.png" alt="国内审美参考图 5"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">滤镜</span><span class="tag evidence">待验证</span></div><h3>复古港风轮廓光</h3><p>将暖调轮廓光与低饱和背景组合为直播滤镜 brief。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P49" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/656399714469977626/" data-source-title="Fotografi estetika"
+        data-original-text="윈터 키스드 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="冬季气色妆 韩国 Pinterest 윈터 키스드 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/656399714469977626/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季气色妆</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-search="兔耳比心手势触发 手势 特效 动作">
-        <div class="visual photo"><img src="assets/domestic/domestic-06.png" alt="国内审美参考图 6"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">中国大陆</span><span class="tag">手势特效</span><span class="tag evidence">视觉参考</span></div><h3>兔耳比心手势触发</h3><p>使用比心动作触发头部装饰与粒子反馈的制作方向。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="CN15" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="9:16"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1049409150740689666/" data-source-title=""
+        data-original-text="清透妆" data-evidence-status="视觉参考" data-search="清透人像妆容 中国大陆 Pinterest 清透妆">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1049409150740689666/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透人像妆容</button></h3></div>
       </article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4" data-search="珍珠蝴蝶结甜酷妆 国内 特效设计 3:4"><div class="visual photo"><img src="assets/domestic/domestic-07.png" alt="国内审美参考图 7"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>珍珠蝴蝶结甜酷妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4" data-search="粉蓝蝴蝶腮红妆 国内 特效设计 3:4"><div class="visual photo"><img src="assets/domestic/domestic-08.png" alt="国内审美参考图 8"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>粉蓝蝴蝶腮红妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-      <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4" data-search="松弛高髻粉调妆 国内 特效设计 3:4"><div class="visual photo"><img src="assets/domestic/domestic-09.png" alt="国内审美参考图 9"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>松弛高髻粉调妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-
-      <article class="card" data-feature-cover="true" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-source-platform="Naver Blog"
-        data-source-url="https://m.blog.naver.com/pilabin_/224481854688"
-        data-source-title="2026 겨울 메이크업 트렌드 5가지｜요즘 유행하는 블러셔부터 립까지"
-        data-source-account="pilabin_"
-        data-source-collected-at="2026-11-23"
-        data-evidence-status="历史调研参考"
-        data-evidence-note="韩国冬季彩妆调研收录的公开文章。页面配图为 Kite 原创示意。" data-search="2026 겨울 메이크업 트렌드 韩国 2026 冬季 彩妆 趋势 粉透腮红 水光肤感 糖果色 Naver">
-        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="冬季彩妆专题原创色彩示意"><span class="art-label">原创示意</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">韩国</span><span class="tag">风格妆</span><span class="tag evidence">视觉参考</span></div><h3>冬季粉透彩妆参考</h3><p lang="ko">2026 겨울 메이크업 트렌드</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P50" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1113303970616282726/" data-source-title="로맨틱 메이크업 | 한국 결혼 사진, 스튜디오 포즈, 예쁜 메이크업"
+        data-original-text="로지 핑크 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="玫瑰粉妆容 韩国 Pinterest 로지 핑크 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1113303970616282726/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">玫瑰粉妆容</button></h3></div>
       </article>
-      <article class="card" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-search="물광 쿨톤 아이돌 메이크업 水光冷调爱豆妆 韩国 妆容 滤镜">
-        <div class="visual photo"><img src="assets/korea/korea-01.png" alt="韩国审美参考图 1"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">韩国</span><span class="tag">风格妆</span><span class="tag evidence">视觉参考</span></div><h3>水光冷调爱豆妆</h3><p lang="ko">물광 쿨톤 아이돌 메이크업</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="VN01" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1017461740836117096/" data-source-title=""
+        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="清透美妆参考 越南 Pinterest trang điểm trong trẻo">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1017461740836117096/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透美妆参考</button></h3></div>
       </article>
-      <article class="card" data-market="international" data-region="日本" data-search="柔雾透明感底妆 ソフトフォーカス 日本 妆容 美肤">
-        <div class="visual mid" style="--art:linear-gradient(150deg,#f4e3db,#dcd7d2 50%,#b7c8ca)"><span class="art-label">视觉占位 · 肤感方向</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">日本</span><span class="tag">美肤</span><span class="tag evidence">待验证</span></div><h3>柔雾透明感底妆</h3><p lang="ja">ソフトフォーカスの透明感ベース</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P52" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1150106823628306091/" data-source-title="Пин на доске Pins by you"
+        data-original-text="메탈릭 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="金属感眼妆 韩国 Pinterest 메탈릭 아이 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1150106823628306091/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">金属感眼妆</button></h3></div>
       </article>
-      <article class="card" data-market="international" data-region="日本" data-search="ピンクの透明感メイク 清透粉调长发妆 日本 妆容 美肤">
-        <div class="visual photo"><img src="assets/japan/japan-01.png" alt="日本审美参考图 1"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">日本</span><span class="tag">风格妆</span><span class="tag evidence">视觉参考</span></div><h3>清透粉调长发妆</h3><p lang="ja">ピンクの透明感メイク</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="N16" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-topic="kr-winter-2026"
+        data-feature-cover="true" data-source-account="sandiefoodie"
+        data-source-platform="Naver Blog" data-source-url="https://m.blog.naver.com/sandiefoodie/224413315979" data-source-title="W11. [스드메 3탄] 청순/내추럴 메이크업 샵 10곳 정리 | 밝고 맑은 피부 표현 맛집 찾기 | 청담러비 나현 수석부원장 지정"
+        data-original-text="맑은 피부 청순 메이크업" data-evidence-status="视觉参考" data-search="清透妆封面参考 韩国 Naver Blog 맑은 피부 청순 메이크업">
+        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="清透妆专题的抽象色彩示意" loading="lazy"><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆封面参考</button></h3></div>
       </article>
-      <article class="card" data-market="international" data-region="欧美" data-search="natural skin dimensional contour 自然肤质 立体轮廓 欧美 美颜">
-        <div class="visual tall" style="--art:linear-gradient(145deg,#d7a57e,#9d684d 52%,#3b4250);--tilt:-4deg"><span class="art-label">视觉占位 · 非人种结论</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">欧美</span><span class="tag">整形</span><span class="tag evidence">视觉参考</span></div><h3>立体轮廓与自然肤质</h3><p lang="en">Natural skin texture & dimensional contour</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P54" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1025061565192554722/" data-source-title="스튜디오 포즈 | 얼굴 참조, 웹사이트 디자인 레이아웃, 이다혜"
+        data-original-text="블러 립 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="晕染唇妆参考 韩国 Pinterest 블러 립 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1025061565192554722/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">晕染唇妆参考</button></h3></div>
       </article>
-      <article class="card" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-search="회핑크 아이 메이크업 물광 립 灰粉眼妆 水光唇 韩国 妆容 局部美妆">
-        <div class="visual photo"><img src="assets/korea/korea-02.png" alt="韩国审美参考图 2"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">韩国</span><span class="tag">局部美妆</span><span class="tag evidence">视觉参考</span></div><h3>灰粉眼妆与水光唇</h3><p lang="ko">회핑크 아이 메이크업 & 물광 립</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="VN11" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/604889793750175551/" data-source-title="Save and follow !!!"
+        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="清透妆面近景 越南 Pinterest trang điểm trong trẻo">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/604889793750175551/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆面近景</button></h3></div>
       </article>
-      <article class="card" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-search="진주 광택 메이크업 珍珠光泽宴会妆 韩国 妆容 高光">
-        <div class="visual photo"><img src="assets/korea/korea-03.png" alt="韩国审美参考图 3"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">韩国</span><span class="tag">风格妆</span><span class="tag evidence">视觉参考</span></div><h3>珍珠光泽宴会妆</h3><p lang="ko">진주 광택 메이크업</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P55" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/930767448266896008/" data-source-title="Just a little beauty moment. ✨  Klasmē, on repeat. | Vivi, Modelos, Pele brilhante"
+        data-original-text="메이크업 화보" data-evidence-status="视觉参考" data-search="美妆画报参考 韩国 Pinterest 메이크업 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/930767448266896008/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">美妆画报参考</button></h3></div>
       </article>
-      <article class="card" data-topic="kr-winter-2026" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-search="이마 글리터 메이크업 额间水光闪片妆 韩国 特效设计 3:4"><div class="visual photo"><img src="assets/korea/korea-04.png" alt="韩国审美参考图 4"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>额间水光闪片妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-      <article class="card" data-market="international" data-region="日本" data-search="微光樱花滤镜 桜 フィルター 日本 滤镜">
-        <div class="visual abstract mid" style="--art:linear-gradient(150deg,#ffe6ed,#efc6df 52%,#a9c2db)"><span class="art-label">视觉占位 · 色彩方向</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">日本</span><span class="tag">滤镜</span><span class="tag evidence">视觉参考</span></div><h3>微光樱花滤镜</h3><p lang="ja">微光の桜カラーフィルター</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="P56" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1143069949212455804/" data-source-title="หมวยอินเตอร์ | เรฟแต่งหน้ารับปริญญา, เมคอัพ สายฝอ, ความงาม"
+        data-original-text="뷰티 트렌드 뷰티 화보" data-evidence-status="视觉参考" data-search="妆容画报近景 韩国 Pinterest 뷰티 트렌드 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1143069949212455804/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆容画报近景</button></h3></div>
       </article>
-      <article class="card" data-market="international" data-region="日本" data-material="effect" data-ratio="3:4" data-search="ピンクアイメイク 粉调眼妆高马尾 日本 特效设计 3:4"><div class="visual photo"><img src="assets/japan/japan-02.png" alt="日本审美参考图 2"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>粉调眼妆高马尾</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-      <article class="card" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4" data-search="Trang điểm tự nhiên 立体自然肤感妆 越南 特效设计 3:4"><div class="visual photo"><img src="assets/vietnam/vietnam-01.png" alt="越南审美参考图 1"><span class="art-label">视觉参考</span><button class="bookmark">♡</button></div><div class="card-body"><h3>立体自然肤感妆</h3><div class="card-foot"><button class="open-detail">•••</button></div></div></article>
-      <article class="card" data-market="international" data-region="欧美" data-search="editorial chrome glow 银色未来感 舞台妆 欧美 滤镜">
-        <div class="visual mid" style="--art:linear-gradient(145deg,#e8eaed,#8d9bad 48%,#3c4665)"><span class="art-label">视觉占位 · 舞台方向</span><button class="bookmark">♡</button></div>
-        <div class="card-body"><div class="meta"><span class="tag region">欧美</span><span class="tag">局部美妆</span><span class="tag evidence">待验证</span></div><h3>银色未来感舞台妆</h3><p lang="en">Editorial chrome glow for live stages</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail">查看选题 →</button></div></div>
+      <article class="card" data-portfolio-source="VN13" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/894105332297523226/" data-source-title=""
+        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="自然妆容参考 越南 Pinterest trang điểm trong trẻo">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/894105332297523226/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">自然妆容参考</button></h3></div>
+      </article>
+      <article class="card" data-portfolio-source="P57" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/789255903490579322/" data-source-title="Chinese eyes | Chinese face claim aesthetic, Asian features reference, Girl crush makeup"
+        data-original-text="소프트 브라운 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="柔棕眼妆 韩国 Pinterest 소프트 브라운 아이 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/789255903490579322/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">柔棕眼妆</button></h3></div>
+      </article>
+      <article class="card" data-portfolio-source="P58" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/767371224056589848/" data-source-title="Colorful stickers on face | Face drawing reference with stickers, Korea portrait, Girlypop"
+        data-original-text="메탈릭 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="妆面装饰参考 韩国 Pinterest 메탈릭 아이 메이크업 뷰티 화보">
+        <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/767371224056589848/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆面装饰参考</button></h3></div>
       </article>
     </section>
+    <div id="placeholderGrid" aria-hidden="true">
+      <img src="assets/domestic/domestic-01.png" width="660" height="760" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-02.png" width="660" height="860" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-03.png" width="660" height="665" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-04.png" width="660" height="810" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-05.png" width="660" height="760" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-06.png" width="660" height="860" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-07.png" width="660" height="665" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-08.png" width="660" height="810" alt="" loading="lazy" decoding="async">
+      <img src="assets/domestic/domestic-09.png" width="660" height="760" alt="" loading="lazy" decoding="async">
+      <img src="assets/hero/korea-winter-2026.png" width="1450" height="780" alt="" loading="lazy" decoding="async">
+      <img src="assets/korea/korea-01.png" width="660" height="860" alt="" loading="lazy" decoding="async">
+      <img src="assets/japan/japan-01.png" width="660" height="860" alt="" loading="lazy" decoding="async">
+      <img src="assets/korea/korea-02.png" width="660" height="665" alt="" loading="lazy" decoding="async">
+      <img src="assets/korea/korea-03.png" width="660" height="810" alt="" loading="lazy" decoding="async">
+      <img src="assets/korea/korea-04.png" width="660" height="760" alt="" loading="lazy" decoding="async">
+      <img src="assets/japan/japan-02.png" width="660" height="665" alt="" loading="lazy" decoding="async">
+      <img src="assets/vietnam/vietnam-01.png" width="660" height="810" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="empty" id="emptyState"><b>没有符合当前条件的骨架内容</b><br><small>试试清除搜索词或切换地区</small></div>
   </main>
 
@@ -564,13 +622,13 @@
     <label class="config-row"><span>翻译语言</span><select><option>简体中文</option><option>English</option></select></label>
     <div class="source-list">
       <b style="font-size:12px">历史来源样本</b>
-      <div class="source-item"><span><b>Naver Blog</b><br>韩国冬季彩妆</span><span>2 篇原文</span></div>
+      <div class="source-item"><span><b>Naver Blog</b><br>清透妆参考</span><span>1 篇原帖</span></div>
     </div>
   </aside>
 
   <div class="overlay" id="detailOverlay">
     <div class="detail-page"><aside class="drawer" role="dialog" aria-label="选题详情">
-      <div class="drawer-hero" id="detailHero"><img class="drawer-hero-image" id="detailImage" src="assets/korea/korea-01.png" alt="选题主图"><button class="drawer-close" id="closeDetail">←</button></div>
+      <div class="drawer-hero" id="detailHero"><img class="drawer-hero-image" id="detailImage" alt="选题主图"><div id="detailPin" class="pin-visual" hidden></div><button class="drawer-close" id="closeDetail">←</button></div>
       <div class="drawer-body">
         <div class="detail-toolbar"><span class="detail-region-badge" id="detailRegion">🇰🇷 · kr</span><div class="detail-toolbar-actions"><button class="detail-toolbar-button" id="sourceButton">查看来源 ↗</button><button class="detail-toolbar-button" id="detailDownload">下载 ↓</button></div></div>
         <h2 id="detailTitle">清透水光妆</h2>
@@ -589,10 +647,6 @@
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="source" hidden>
           <section class="detail-module"><h4 id="detailSourceHeading">来源记录</h4><div class="detail-pair"><span>来源平台</span><b id="detailSourcePlatform">Naver Blog</b></div><div class="detail-pair"><span>原始链接</span><a id="detailSourceLink" href="#" target="_blank" rel="noreferrer">原始链接待接入</a></div><div class="detail-pair"><span>发布账号</span><b id="detailSourceAccount">账号待接入</b></div><div class="detail-pair"><span id="detailSourceTitleLabel">原始标题</span><b id="detailSourceTitle">物料标题待接入</b></div><div class="detail-pair"><span id="detailSourceMailSubjectLabel">邮件主题</span><b id="detailSourceMailSubject">-</b></div><div class="detail-pair"><span>收录日期</span><b id="detailSourceReceived">2026-11-04</b></div><div class="detail-pair"><span>证据状态</span><b id="detailSourceEvidence">视觉参考</b></div><div class="detail-pair"><span>证据说明</span><b id="detailSourceEvidenceNote">来源待接入</b></div></section>
-          <section class="detail-module" id="winterRelatedSource" hidden>
-            <h4>同一专题的相关阅读</h4>
-            <div class="detail-pair"><span>Naver Blog</span><a lang="ko" href="https://m.blog.naver.com/replain/224469298590" target="_blank" rel="noopener noreferrer">2026 겨울 메이크업 트렌드 총정리, 올해 유행하는 립·블러셔·아이 메이크업 ↗</a></div>
-          </section>
         </div>
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="copy" hidden>
@@ -713,7 +767,7 @@
       const isTopic = state.topic === 'kr-winter-2026';
       const isSearch = Boolean(state.query);
       activeTopic.classList.toggle('visible', isTopic || isSearch);
-      activeTopic.textContent = isSearch ? `搜索：${state.queryLabel || state.query} ×` : isTopic ? '🇰🇷 2026冬季彩妆 ×' : '';
+      activeTopic.textContent = isSearch ? `搜索：${state.queryLabel || state.query} ×` : isTopic ? '🇰🇷 韩国清透妆 ×' : '';
       activeTopic.title = isSearch ? '清除搜索条件' : '清除专题筛选';
     }
     function syncCategoryControls() {
@@ -756,7 +810,7 @@
       syncMarketControls();
       filterCards();
       scrollToResults();
-      notify('已打开韩国冬季彩妆专题');
+      notify('已打开韩国清透妆专题');
     }
     function getPurpose(card) {
       const title = card.querySelector('h3')?.textContent || '';
@@ -801,7 +855,7 @@
       if (image) image.alt = `${card.dataset.region || '地区'}图片`;
       card.dataset.sourceLabel = card.dataset.sourceLabel || card.querySelector('.card-foot span')?.textContent || '来源待接入';
       card.dataset.originalText = card.dataset.originalText || (card.dataset.noPinTitle === 'true' ? '' : card.querySelector('[lang]')?.textContent || card.querySelector('h3')?.textContent || '');
-      card.dataset.emptyData = card.querySelector('.visual img') ? 'false' : 'true';
+      card.dataset.emptyData = image || visual.querySelector('.pin-visual') ? 'false' : 'true';
       card.querySelectorAll('.art-label, .tag.evidence, .open-detail, .card-foot').forEach(node => node.remove());
       const downloadButton = document.createElement('button');
       downloadButton.className = 'download-button';
@@ -809,7 +863,7 @@
       downloadButton.title = '下载图片';
       downloadButton.textContent = '↓';
       downloadButton.onclick = event => { event.stopPropagation(); downloadCard(card); };
-      visual.append(downloadButton);
+      if (!card.dataset.portfolioSource) visual.append(downloadButton);
       const info = document.createElement('div');
       info.className = 'card-info';
       const purpose = document.createElement('span');
@@ -826,6 +880,7 @@
         if (visible) count++;
       });
       document.getElementById('resultCount').textContent = count;
+      document.getElementById('placeholderGrid').hidden = !count || state.market !== 'all' || state.region !== 'all' || state.ratio !== 'all' || state.topic !== 'all' || state.savedOnly || Boolean(state.query);
       document.getElementById('emptyState').style.display = count ? 'none' : 'block';
       layoutMasonry();
     }
@@ -842,6 +897,15 @@
         columns[index % columnCount].appendChild(card);
       });
       grid.replaceChildren(...columns);
+      if (window.PinUtils) {
+        for (const card of visible) {
+          const holder = card.querySelector('.pin-visual');
+          const fallback = holder?.querySelector('.pin-fallback');
+          if (!fallback || fallback.dataset.embedRequested) continue;
+          fallback.dataset.embedRequested = 'true';
+          window.PinUtils.build(holder);
+        }
+      }
     }
     function syncMarketControls() {
       const businessFilter = document.getElementById('businessFilter');
@@ -876,24 +940,26 @@
     document.querySelectorAll('.bookmark').forEach(btn => btn.onclick = e => { e.stopPropagation(); btn.classList.toggle('saved'); btn.textContent = btn.classList.contains('saved') ? '♥' : '♡'; notify(btn.classList.contains('saved') ? '已收藏这个选题' : '已取消收藏'); });
     function openDetail(card) {
       activeCard = card;
-      const img = card.querySelector('.visual img');
+      const pin = card.querySelector('.pin-visual');
+      const img = pin ? null : card.querySelector('.visual img');
+      document.getElementById('detailDownload').hidden = Boolean(card.dataset.portfolioSource);
       const title = card.querySelector('h3')?.textContent || '选题';
       const region = card.dataset.region || '地区待补';
       const displayRegion = formatRegion(region);
-      const isPinterest = card.dataset.emailCard === 'true';
-      const hasArticle = Boolean(card.dataset.sourcePlatform);
+      const isEmailCard = card.dataset.emailCard === 'true';
+      const isPinterest = card.dataset.sourcePlatform === 'Pinterest' || isEmailCard;
+      const hasArticle = card.dataset.sourcePlatform === 'Naver Blog';
       const sourcePlatform = card.dataset.sourcePlatform || (isPinterest ? 'Pinterest' : 'Kite · 原创示意');
       document.getElementById('detailSourceHeading').textContent = hasArticle ? '专题原文' : '来源记录';
-      document.getElementById('winterRelatedSource').hidden = card.dataset.featureCover !== 'true';
       const localKeywords = card.dataset.originalText || { '韩国': '물광 쿨톤 아이돌 메이크업', '日本': '透明感 メイク ソフトフォーカス', '欧美': 'natural skin dimensional contour', '中国大陆': '清透桃粉 近景直播妆' }[region] || title;
       document.getElementById('detailTitle').textContent = title;
       document.getElementById('detailRegion').textContent = displayRegion;
       document.getElementById('detailLocalKeywords').textContent = localKeywords;
       document.getElementById('detailSourcePlatform').textContent = sourcePlatform;
       document.getElementById('detailSourceTitleLabel').textContent = isPinterest ? 'Pin 标题' : '原始标题';
-      document.getElementById('detailSourceTitle').textContent = card.dataset.sourceTitle || card.dataset.originalText || (isPinterest ? '未提供（页面使用编号）' : title);
-      document.getElementById('detailSourceMailSubjectLabel').style.display = isPinterest ? '' : 'none';
-      document.getElementById('detailSourceMailSubject').style.display = isPinterest ? '' : 'none';
+      document.getElementById('detailSourceTitle').textContent = card.dataset.sourceTitle || (isPinterest ? '—' : card.dataset.originalText || title);
+      document.getElementById('detailSourceMailSubjectLabel').style.display = isEmailCard ? '' : 'none';
+      document.getElementById('detailSourceMailSubject').style.display = isEmailCard ? '' : 'none';
       document.getElementById('detailSourceMailSubject').textContent = isPinterest ? (card.dataset.emailSubject || '-') : '';
       const sourceLink = document.getElementById('detailSourceLink');
       sourceLink.textContent = card.dataset.sourceUrl ? '打开原文 ↗' : '—';
@@ -903,13 +969,32 @@
         sourceLink.removeAttribute('href');
       }
       document.getElementById('detailSourceAccount').textContent = card.dataset.sourceAccount || '账号待接入';
-      document.getElementById('detailSourceReceived').textContent = card.dataset.sourceCollectedAt || formatEmailTime(card.dataset.emailReceivedAt) || '—';
+      document.getElementById('detailSourceReceived').textContent = card.dataset.sourceCollectedAt || (card.dataset.emailReceivedAt ? formatEmailTime(card.dataset.emailReceivedAt) : '—');
       document.getElementById('detailSourceEvidence').textContent = card.dataset.evidenceStatus || '待验证';
-      document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || '来源待接入';
+      document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || (isPinterest ? 'Pinterest 官方嵌入。地区表示展示分组。' : '封面采用抽象色彩示意，可打开 Naver Blog 查看参考图。');
       activateDetailTab('analysis');
       const detailHero = document.getElementById('detailHero');
       const detailImage = document.getElementById('detailImage');
-      if (img) {
+      const detailPin = document.getElementById('detailPin');
+      detailPin.hidden = !pin;
+      detailPin.replaceChildren();
+      if (pin) {
+        const embed = document.createElement('a');
+        embed.href = card.dataset.sourceUrl;
+        embed.target = '_blank';
+        embed.rel = 'noopener noreferrer';
+        embed.className = 'pin-fallback';
+        embed.textContent = '在 Pinterest 查看图片 ↗';
+        embed.dataset.pinDo = 'embedPin';
+        embed.dataset.pinWidth = 'large';
+        embed.dataset.pinTerse = 'true';
+        detailPin.append(embed);
+        detailImage.removeAttribute('src');
+        detailImage.classList.add('is-placeholder');
+        detailHero.style.backgroundImage = 'none';
+        detailHero.style.aspectRatio = 'auto';
+        window.PinUtils?.build(detailPin);
+      } else if (img) {
         detailImage.src = img.getAttribute('src');
         detailImage.alt = `${title}主图`;
         detailImage.classList.remove('is-placeholder');
@@ -948,8 +1033,8 @@
       notify('已清除当前筛选');
     };
     cards.forEach(card => {
-      card.querySelector('.visual').onclick = e => { if (!e.target.closest('.bookmark')) openDetail(card); };
-      const detailButton = card.querySelector('.open-detail');
+      card.querySelector('.visual').onclick = e => { if (!e.target.closest('.bookmark, .pin-visual')) openDetail(card); };
+      const detailButton = card.querySelector('.portfolio-detail, .open-detail');
       if (detailButton) detailButton.onclick = () => openDetail(card);
     });
     document.getElementById('closeDetail').onclick = () => overlay.classList.remove('open');
@@ -1006,7 +1091,8 @@
     syncCategoryControls();
     syncMarketControls();
     filterCards();
-    if (location.hash === '#detail') openDetail(cards.find(card => card.querySelector('.visual img')) || cards[0]);
+    if (location.hash === '#detail') openDetail(cards.find(card => card.dataset.portfolioSource) || cards[0]);
   </script>
+  <script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
 </body>
 </html>
