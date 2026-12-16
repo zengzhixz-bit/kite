@@ -45,6 +45,13 @@
     .category-item .category-icon { display: grid; place-items: center; width: var(--category-icon-size); height: var(--category-icon-size); border: 1px solid #dfe1e5; border-radius: 12px; color: #525762; background: #fff; font-size: 17px; }
     .category-item.active { color: #11141a; background: #f4f6ff; box-shadow: inset 0 0 0 2px #4d68ff; }
     .category-item.active .category-icon { color: #fff; border-color: #11141a; background: #11141a; }
+    .category-demo { box-sizing: border-box; max-width: 100%; padding: 6px 5px; border-radius: 8px; background: var(--soft); color: var(--blue); text-align: center; font-size: 10px; font-weight: 700; line-height: 1.4; }
+    .category-demo span { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .category-demo { width: 50px; max-width: none; padding-inline: 0; font-size: 9px; }
+      .category-demo span { display: block; }
+      .category-demo .demo-separator { display: none; }
+    }
     .category-spacer { flex: 1; }
     .category-hint { padding: 0 3px; color: #a1a5ad; font-size: 10px; line-height: 1.45; text-align: center; }
     .topbar { position: sticky; z-index: 20; top: 0; display: grid; grid-template-columns: minmax(300px, 1fr) auto; gap: 18px; align-items: center; margin-left: 104px; padding: 18px 26px 12px; background: #fff; }
@@ -80,7 +87,6 @@
     .feature-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
     .feature-content { position: absolute; z-index: 2; top: 20%; right: 7%; width: min(34%, 520px); color: #15171c; }
     .feature-kicker { display: block; margin-bottom: 16px; font-size: 12px; font-weight: 750; letter-spacing: .06em; }
-    .feature-demo { display: inline-block; margin: 0 0 9px; padding: 4px 9px; border-radius: 999px; background: #fff; color: #405496; font-size: 11px; font-weight: 700; }
     .feature-credit { margin: 9px 0 0; color: #354362; font-size: 12px; line-height: 1.5; }
     .feature-credit a { color: inherit; overflow-wrap: anywhere; text-underline-offset: 2px; }
     .feature-title-button { display: block; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
@@ -468,6 +474,7 @@
     <a class="category-logo" href="./" aria-label="Kite 首页" title="Kite"><img class="kite-logo-light" src="assets/brand/kite-light.webp" alt="Kite 蝴蝶图标"><img class="kite-logo-dark" src="assets/brand/kite-dark.webp" alt=""><span>Kite</span></a>
     <button class="category-item active" data-category="effect" title="美颜特效"><span class="category-icon">◉</span><span>美颜特效</span></button>
     <button class="category-item" data-category="ad" title="广告宣传"><span class="category-icon">▣</span><span>广告宣传</span></button>
+    <div class="category-demo" aria-label="演示模式 · Demo显示"><span>演示模式</span> <span class="demo-separator" aria-hidden="true">·</span> <span>Demo显示</span></div>
     <div class="category-spacer"></div>
     <div class="category-hint">按类别浏览<br>图片与选题</div>
   </aside>
@@ -481,7 +488,6 @@
     <section class="feature-hero" aria-labelledby="featureTitle">
       <img class="feature-hero-image" src="assets/hero/korea-winter-2026-cover.webp" width="1600" height="900" alt="2026年韓國冬季彩妝封面" fetchpriority="high">
       <div class="feature-content">
-        <span class="feature-demo">演示模式 · Demo显示</span>
         <span class="feature-kicker">定时搜寻海外审美趋势，打造流行视觉效果</span>
         <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看韩国冬季彩妆专题">
           <h1 class="feature-title" id="featureTitle">🇰🇷 2026年冬季<br>五大彩妝趨勢</h1>
