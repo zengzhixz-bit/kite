@@ -429,11 +429,68 @@
     .masonry .card-body { min-height: 74px; padding: 10px 14px 14px; border: 0; box-shadow: none; }
     .masonry .card h3 { margin: 0; }
     .masonry .region-badge { box-shadow: none; }
-    .masonry .purpose-tag { padding: 4px 7px; color: #42558f; background: #eaf0fa; border-color: #d2dced; }
-    html[data-theme="dark"] .masonry .purpose-tag { color: #dbe5ff; background: #293650; border-color: #3c4966; }
+    :root[data-theme="light"] {
+      --ink: #111730;
+      --muted: #5d6881;
+      --paper: #fff;
+      --base: #f1f5f9;
+      --soft: #e9eef8;
+      --line: #d4ddeb;
+      --blue: #405496;
+      --blue-soft: #e3eaff;
+      --glass: rgba(250,252,255,.87);
+      --kite-silver-surface: linear-gradient(166deg, #fff 1%, #d9e2f1 35%, #b7c4db 48%, #eef2fc 60%, #fbfbff 78%, #c6d1e6);
+      --kite-silver-ink: #111933;
+    }
+    html[data-theme="dark"] {
+      --ink: #f0f3ff;
+      --muted: #abb8d4;
+      --paper: #0e1431;
+      --base: #00021f;
+      --soft: #171f40;
+      --line: #303a60;
+      --blue: #becfff;
+      --blue-soft: #24335a;
+      --glass: rgba(9,14,40,.91);
+    }
+    html[data-theme] body { color: var(--ink); background: var(--base); }
+    html[data-theme] .category-nav { background: var(--base); border-color: var(--line); }
+    html[data-theme] .category-item:not(.active) { color: var(--muted); }
+    html[data-theme] .category-item:not(.active) .category-icon,
+    html[data-theme] .top-actions .icon-btn { color: var(--ink); background: var(--paper); border-color: var(--line); }
+    html[data-theme] .topbar { background: var(--glass); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+    html[data-theme] .search input { color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 100px; }
+    html[data-theme] .search input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    html[data-theme] .search input::placeholder,
+    html[data-theme] .search-icon { color: var(--muted); }
+    html[data-theme] .filterbar { flex-wrap: wrap; border-color: var(--line); background: transparent; }
+    html[data-theme] .all-label { color: var(--ink); border-color: var(--blue); }
+    .filter-control { position: relative; display: flex; align-items: center; max-width: 100%; color: var(--blue); }
+    .filter-control::after {
+      content: ""; position: absolute; top: 50%; right: 15px; width: 6px; height: 6px;
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-68%) rotate(45deg); pointer-events: none;
+    }
+    html[data-theme] .filter-select {
+      appearance: none; -webkit-appearance: none; max-width: 100%;
+      padding: 0 36px 0 16px; color: var(--ink); background: var(--paper); border-color: var(--line);
+    }
+    html[data-theme] .filter-select:hover,
+    html[data-theme] .filter-select:focus-visible { border-color: var(--blue); }
+    html[data-theme] .filter-select option,
+    html[data-theme] .masonry :is(.card,.card-body) { color: var(--ink); background: var(--paper); }
+    html[data-theme] .masonry :is(.region-badge,.purpose-tag) { color: var(--blue); background: var(--soft); border-color: var(--line); }
+    .masonry .purpose-tag { padding: 4px 7px; }
+    .feature-hero { border-radius: 22px; }
+    @media (max-width: 560px) {
+      .topbar { padding: 10px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .top-actions { justify-content: space-between; gap: 6px; }
+      .top-actions .icon-btn, .top-actions .avatar { width: 34px; height: 34px; }
+      .search input { padding-right: 14px; font-size: 14px; }
+    }
   </style>
   <meta name="description" content="Kite：探索地区审美与视觉选题的交互展示。" />
-  <meta name="theme-color" content="#f5f6fa" />
+  <meta name="theme-color" content="#f1f5f9" />
   <link rel="icon" type="image/webp" href="assets/brand/kite-light.webp" id="kiteFavicon" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <link rel="stylesheet" href="kite-brand.css" />
@@ -492,10 +549,10 @@
     <section class="filterbar results-anchor" id="resultsSection" aria-label="筛选查询区域">
       <span class="all-label">全部</span>
       <button class="active-topic" id="activeTopic" type="button" title="清除当前筛选"></button>
-      <select class="filter-select" id="businessFilter" aria-label="业务类型"><option value="all">业务类型：全部</option><option value="domestic">国内</option><option value="international">海外</option></select>
-      <select class="filter-select" id="countryFilter" aria-label="地区"><option value="all">地区：全部</option><option>中国大陆</option><option>韩国</option><option>日本</option><option>越南</option><option>待判定</option><option>台湾</option><option>港澳</option><option>印度尼西亚</option><option>泰国</option><option>土耳其</option><option>阿拉伯语地区</option><option>英语地区</option></select>
-      <select class="filter-select" id="materialFilter" aria-label="素材类型"><option value="all">素材类型：全部</option><option value="effect">美颜特效</option><option value="ad">广告宣传</option><option value="unclassified">待分类</option></select>
-      <select class="filter-select" id="ratioFilter" aria-label="图片比例"><option value="all">自动</option><option value="9:16">9:16</option><option value="2:3">2:3</option><option value="3:4">3:4</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option></select>
+      <div class="filter-control"><select class="filter-select" id="businessFilter" aria-label="业务类型"><option value="all">业务类型：全部</option><option value="domestic">国内</option><option value="international">海外</option></select></div>
+      <div class="filter-control"><select class="filter-select" id="countryFilter" aria-label="地区"><option value="all">地区：全部</option><option>中国大陆</option><option>韩国</option><option>日本</option><option>越南</option><option>待判定</option><option>台湾</option><option>港澳</option><option>印度尼西亚</option><option>泰国</option><option>土耳其</option><option>阿拉伯语地区</option><option>英语地区</option></select></div>
+      <div class="filter-control"><select class="filter-select" id="materialFilter" aria-label="素材类型"><option value="all">素材类型：全部</option><option value="effect">美颜特效</option><option value="ad">广告宣传</option><option value="unclassified">待分类</option></select></div>
+      <div class="filter-control"><select class="filter-select" id="ratioFilter" aria-label="图片比例"><option value="all">自动</option><option value="9:16">9:16</option><option value="2:3">2:3</option><option value="3:4">3:4</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option></select></div>
       <div class="filter-spacer"></div><span class="result-note">共 <b id="resultCount">17</b> 条</span>
     </section>
 
