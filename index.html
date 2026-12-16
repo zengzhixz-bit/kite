@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kite · 全球审美选题库</title>
+  <title>🇰🇷 2026年冬季 五大彩妝趨勢 · Kite</title>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('aesthetic-radar-theme') || 'light';
@@ -393,13 +393,13 @@
       .category-item { width: 44px; font-size: 0; }
       .topbar, .shell { margin-left: 58px; }
       .shell { padding: 12px 10px 50px; }
-      .feature-hero { min-height: 570px; }
-      .feature-hero-image { object-position: 43% center; }
-      .feature-content { top: 8%; right: 6%; width: 46%; }
-      .feature-kicker { margin-bottom: 10px; font-size: 9px; }
+      .feature-hero { min-height: 0; padding-bottom: 74px; background: var(--paper); }
+      .feature-hero-image { position: static; display: block; width: 100%; height: auto; }
+      .feature-content { position: static; width: auto; padding: 16px; background: #fff; }
+      .feature-kicker { margin-bottom: 10px; font-size: 12px; }
       .feature-title { font-size: 26px; }
       .feature-meta span { display: none; }
-      .feature-actions { align-items: flex-start; flex-direction: column; gap: 4px; margin-top: 16px; }
+      .feature-actions { flex-wrap: wrap; gap: 10px; margin-top: 12px; }
       .feature-primary { padding: 0 10px; }
       .region-dock { bottom: 14px; gap: 6px; padding: 0 8px; }
       .region-shortcut { width: 48px; height: 48px; }
@@ -414,11 +414,23 @@
     .pin-fallback { display: grid; min-height: 150px; width: 100%; padding: 12px; place-items: center; color: var(--ink); text-align: center; }
     .portfolio-detail { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-weight: inherit; }
     .portfolio-detail:hover { text-decoration: underline; }
-    #placeholderGrid { columns: 5; column-gap: 16px; margin-top: 16px; }
-    #placeholderGrid img { display: block; width: 100%; height: auto; margin-bottom: 16px; border-radius: 18px; break-inside: avoid; }
-    #placeholderGrid[hidden], #detailPin[hidden], #detailDownload[hidden] { display: none; }
-    @media (max-width: 980px) { #placeholderGrid { columns: 2; } }
-    @media (max-width: 560px) { #placeholderGrid { columns: 1; } }
+    #detailPin[hidden], #detailDownload[hidden] { display: none; }
+    .masonry .card { overflow: hidden; border: 0; box-shadow: none; }
+    .masonry .visual { aspect-ratio: 3 / 4; }
+    .masonry .visual > img { width: 100%; height: 100%; object-fit: cover; }
+    .masonry .pin-visual { position: absolute; inset: 0; display: block; }
+    .masonry .pin-visual > :is(span,a)[data-pin-current] {
+      position: relative; display: block; width: 100%; height: 100%; max-width: none!important;
+      border: 0!important; border-radius: 0!important; box-shadow: none!important;
+    }
+    .masonry .pin-visual > [data-pin-current] > [class$="_pages"] { height: 100%; padding-bottom: 0!important; }
+    .masonry .pin-visual > [data-pin-current] > [class*="_footer"] { display: none; }
+    .masonry .pin-fallback { height: 100%; }
+    .masonry .card-body { min-height: 74px; padding: 10px 14px 14px; border: 0; box-shadow: none; }
+    .masonry .card h3 { margin: 0; }
+    .masonry .region-badge { box-shadow: none; }
+    .masonry .purpose-tag { padding: 4px 7px; color: #42558f; background: #eaf0fa; border-color: #d2dced; }
+    html[data-theme="dark"] .masonry .purpose-tag { color: #dbe5ff; background: #293650; border-color: #3c4966; }
   </style>
   <meta name="description" content="Kite：探索地区审美与视觉选题的交互展示。" />
   <meta name="theme-color" content="#f5f6fa" />
@@ -444,11 +456,11 @@
 
   <main class="shell">
     <section class="feature-hero" aria-labelledby="featureTitle">
-      <img class="feature-hero-image" src="assets/hero/korea-winter-2026.png" alt="韩国清透妆专题的抽象色彩示意">
+      <img class="feature-hero-image" src="assets/hero/korea-winter-2026-cover.webp" width="1600" height="900" alt="2026年韓國冬季彩妝封面" fetchpriority="high">
       <div class="feature-content">
         <span class="feature-kicker">定时搜寻海外审美趋势，打造流行视觉效果</span>
-        <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看韩国清透妆专题">
-          <h1 class="feature-title" id="featureTitle">🇰🇷 韩国清透妆<br>视觉参考</h1>
+        <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看韩国冬季彩妆专题">
+          <h1 class="feature-title" id="featureTitle">🇰🇷 2026年冬季<br>五大彩妝趨勢</h1>
         </button>
         <div class="feature-meta" aria-label="专题标签"><span>清透底妆</span><span>水光肤感</span><span>柔棕眼妆</span></div>
         <div class="feature-actions">
@@ -547,8 +559,8 @@
         data-feature-cover="true" data-source-account="sandiefoodie"
         data-source-platform="Naver Blog" data-source-url="https://m.blog.naver.com/sandiefoodie/224413315979" data-source-title="W11. [스드메 3탄] 청순/내추럴 메이크업 샵 10곳 정리 | 밝고 맑은 피부 표현 맛집 찾기 | 청담러비 나현 수석부원장 지정"
         data-original-text="맑은 피부 청순 메이크업" data-evidence-status="视觉参考" data-search="清透妆封面参考 韩国 Naver Blog 맑은 피부 청순 메이크업">
-        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="清透妆专题的抽象色彩示意" loading="lazy"><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆封面参考</button></h3></div>
+        <div class="visual photo"><img src="assets/hero/korea-winter-2026-cover.webp" width="1600" height="900" alt="2026年韓國冬季彩妝封面" loading="lazy"><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季彩妆专题封面</button></h3></div>
       </article>
       <article class="card" data-portfolio-source="P54" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
         data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1025061565192554722/" data-source-title="스튜디오 포즈 | 얼굴 참조, 웹사이트 디자인 레이아웃, 이다혜"
@@ -593,25 +605,76 @@
         <div class="card-body"><h3><button class="portfolio-detail" type="button">妆面装饰参考</button></h3></div>
       </article>
     </section>
-    <div id="placeholderGrid" aria-hidden="true">
-      <img src="assets/domestic/domestic-01.png" width="660" height="760" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-02.png" width="660" height="860" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-03.png" width="660" height="665" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-04.png" width="660" height="810" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-05.png" width="660" height="760" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-06.png" width="660" height="860" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-07.png" width="660" height="665" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-08.png" width="660" height="810" alt="" loading="lazy" decoding="async">
-      <img src="assets/domestic/domestic-09.png" width="660" height="760" alt="" loading="lazy" decoding="async">
-      <img src="assets/hero/korea-winter-2026.png" width="1450" height="780" alt="" loading="lazy" decoding="async">
-      <img src="assets/korea/korea-01.png" width="660" height="860" alt="" loading="lazy" decoding="async">
-      <img src="assets/japan/japan-01.png" width="660" height="860" alt="" loading="lazy" decoding="async">
-      <img src="assets/korea/korea-02.png" width="660" height="665" alt="" loading="lazy" decoding="async">
-      <img src="assets/korea/korea-03.png" width="660" height="810" alt="" loading="lazy" decoding="async">
-      <img src="assets/korea/korea-04.png" width="660" height="760" alt="" loading="lazy" decoding="async">
-      <img src="assets/japan/japan-02.png" width="660" height="665" alt="" loading="lazy" decoding="async">
-      <img src="assets/vietnam/vietnam-01.png" width="660" height="810" alt="" loading="lazy" decoding="async">
-    </div>
+    <template id="placeholderCards">
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-01.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>清透桃粉直播妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-02.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>多人同步庆祝动效</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-03.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>柔光胶片夜景滤镜</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-04.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>星光欢迎入场特效</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-05.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>复古港风轮廓光</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-06.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>兔耳比心手势触发</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-07.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>珍珠蝴蝶结甜酷妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-08.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>粉蓝蝴蝶腮红妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="中国大陆">
+        <div class="visual photo"><img src="assets/domestic/domestic-09.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>松弛高髻粉调妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="韩国">
+        <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>冬季粉透彩妆参考</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="韩国">
+        <div class="visual photo"><img src="assets/korea/korea-01.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>水光冷调爱豆妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="日本">
+        <div class="visual photo"><img src="assets/japan/japan-01.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>清透粉调长发妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="韩国">
+        <div class="visual photo"><img src="assets/korea/korea-02.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>灰粉眼妆与水光唇</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="韩国">
+        <div class="visual photo"><img src="assets/korea/korea-03.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>珍珠光泽宴会妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="韩国">
+        <div class="visual photo"><img src="assets/korea/korea-04.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>额间水光闪片妆</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="日本">
+        <div class="visual photo"><img src="assets/japan/japan-02.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>粉调眼妆高马尾</h3></div>
+      </article>
+      <article class="card placeholder-card" data-region="越南">
+        <div class="visual photo"><img src="assets/vietnam/vietnam-01.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><h3>立体自然肤感妆</h3></div>
+      </article>
+    </template>
     <div class="empty" id="emptyState"><b>没有符合当前条件的骨架内容</b><br><small>试试清除搜索词或切换地区</small></div>
   </main>
 
@@ -734,7 +797,8 @@
       cardGrid.prepend(fragment);
     }
     addEmailCards();
-    const cards = [...document.querySelectorAll('.card')];
+    const cards = [...cardGrid.querySelectorAll('.card')];
+    const placeholders = [...document.getElementById('placeholderCards').content.children];
     function applyTheme(theme, persist = true) {
       const dark = theme === 'dark';
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -767,7 +831,7 @@
       const isTopic = state.topic === 'kr-winter-2026';
       const isSearch = Boolean(state.query);
       activeTopic.classList.toggle('visible', isTopic || isSearch);
-      activeTopic.textContent = isSearch ? `搜索：${state.queryLabel || state.query} ×` : isTopic ? '🇰🇷 韩国清透妆 ×' : '';
+      activeTopic.textContent = isSearch ? `搜索：${state.queryLabel || state.query} ×` : isTopic ? '🇰🇷 2026冬季彩妆 ×' : '';
       activeTopic.title = isSearch ? '清除搜索条件' : '清除专题筛选';
     }
     function syncCategoryControls() {
@@ -810,7 +874,7 @@
       syncMarketControls();
       filterCards();
       scrollToResults();
-      notify('已打开韩国清透妆专题');
+      notify('已打开韩国冬季彩妆专题');
     }
     function getPurpose(card) {
       const title = card.querySelector('h3')?.textContent || '';
@@ -843,7 +907,7 @@
       link.click();
       notify('已发起下载');
     }
-    cards.forEach(card => {
+    [...cards, ...placeholders].forEach(card => {
       const visual = card.querySelector('.visual');
       const body = card.querySelector('.card-body');
       if (!visual || !body) return;
@@ -852,7 +916,7 @@
       regionBadge.textContent = formatRegion(card.dataset.region);
       visual.prepend(regionBadge);
       const image = visual.querySelector('img');
-      if (image) image.alt = `${card.dataset.region || '地区'}图片`;
+      if (image && !card.classList.contains('placeholder-card')) image.alt = `${card.dataset.region || '地区'}图片`;
       card.dataset.sourceLabel = card.dataset.sourceLabel || card.querySelector('.card-foot span')?.textContent || '来源待接入';
       card.dataset.originalText = card.dataset.originalText || (card.dataset.noPinTitle === 'true' ? '' : card.querySelector('[lang]')?.textContent || card.querySelector('h3')?.textContent || '');
       card.dataset.emptyData = image || visual.querySelector('.pin-visual') ? 'false' : 'true';
@@ -863,7 +927,7 @@
       downloadButton.title = '下载图片';
       downloadButton.textContent = '↓';
       downloadButton.onclick = event => { event.stopPropagation(); downloadCard(card); };
-      if (!card.dataset.portfolioSource) visual.append(downloadButton);
+      if (!card.dataset.portfolioSource && !card.classList.contains('placeholder-card')) visual.append(downloadButton);
       const info = document.createElement('div');
       info.className = 'card-info';
       const purpose = document.createElement('span');
@@ -880,7 +944,6 @@
         if (visible) count++;
       });
       document.getElementById('resultCount').textContent = count;
-      document.getElementById('placeholderGrid').hidden = !count || state.market !== 'all' || state.region !== 'all' || state.ratio !== 'all' || state.topic !== 'all' || state.savedOnly || Boolean(state.query);
       document.getElementById('emptyState').style.display = count ? 'none' : 'block';
       layoutMasonry();
     }
@@ -896,6 +959,11 @@
         if (index % 5 === 3) card.classList.add('stagger-2');
         columns[index % columnCount].appendChild(card);
       });
+      const showPlaceholders = visible.length && state.market === 'all' && state.region === 'all'
+        && state.ratio === 'all' && state.topic === 'all' && !state.savedOnly && !state.query;
+      if (showPlaceholders) {
+        placeholders.forEach((card, index) => columns[(visible.length + index) % columnCount].appendChild(card));
+      }
       grid.replaceChildren(...columns);
       if (window.PinUtils) {
         for (const card of visible) {
@@ -971,7 +1039,7 @@
       document.getElementById('detailSourceAccount').textContent = card.dataset.sourceAccount || '账号待接入';
       document.getElementById('detailSourceReceived').textContent = card.dataset.sourceCollectedAt || (card.dataset.emailReceivedAt ? formatEmailTime(card.dataset.emailReceivedAt) : '—');
       document.getElementById('detailSourceEvidence').textContent = card.dataset.evidenceStatus || '待验证';
-      document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || (isPinterest ? 'Pinterest 官方嵌入。地区表示展示分组。' : '封面采用抽象色彩示意，可打开 Naver Blog 查看参考图。');
+      document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || (isPinterest ? 'Pinterest 官方嵌入。地区表示展示分组。' : '专题封面为作者创作。Naver Blog 原帖提供清透妆参考。');
       activateDetailTab('analysis');
       const detailHero = document.getElementById('detailHero');
       const detailImage = document.getElementById('detailImage');
