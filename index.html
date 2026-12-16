@@ -70,7 +70,6 @@
     .avatar { width: 38px; height: 38px; border-radius: 50%; color: #245fd5; background: #eaf1ff; font-size: 12px; font-weight: 800; }
 
     .shell { max-width: none; margin: 0 0 0 104px; padding: 18px 26px 70px; }
-    .hero, .section-head { display: none !important; }
     .feature-hero {
       position: relative;
       min-height: max(520px, min(720px, calc(100svh - 190px)));
@@ -111,30 +110,18 @@
     .search input { height: 52px; padding-left: 48px; border: 0; border-radius: 18px; background: #f1f1f1; font-size: 16px; font-weight: 600; }
     .search-icon { top: 15px; font-size: 20px; }
     .search-tip { display: none; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
     .eyebrow { margin: 0 0 10px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.06; letter-spacing: -.055em; }
-    .hero-copy { max-width: 700px; margin: 16px 0 0; color: #686d77; font-size: 15px; line-height: 1.75; }
-    .update-card { min-width: 315px; padding: 16px 18px; border: 1px solid #e7e8eb; border-radius: 18px; background: #fff; box-shadow: 0 7px 22px rgba(24, 32, 50, .045); }
-    .update-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .update-head strong { font-size: 14px; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #35bb75; box-shadow: 0 0 0 4px #e7f8ef; }
-    .update-meta { display: flex; gap: 24px; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .update-meta b { display: block; color: var(--ink); font-size: 13px; }
-    .refresh-btn { margin-left: auto; padding: 8px 11px; border: 0; border-radius: 10px; color: var(--blue); background: var(--blue-soft); font-size: 12px; font-weight: 700; }
 
     .filterbar { display: flex; align-items: center; gap: 10px; margin: 8px 0 24px; padding: 14px 0 16px; border: 0; border-bottom: 1px solid #ececec; border-radius: 0; background: #fff; }
     .all-label { margin-right: 8px; padding: 9px 0 8px; border-bottom: 3px solid #111; font-size: 16px; font-weight: 800; }
     .filter-select { height: 40px; padding: 0 34px 0 14px; border: 1px solid #dedede; border-radius: 999px; color: #333; background: #fff; font-size: 13px; font-weight: 650; }
-    .filter-btn.selected { color: #245fd5; border-color: #b9d0ff; background: #f5f8ff; }
     .filter-spacer { flex: 1; }
     .result-note { margin-right: 4px; color: #9a9ea7; font-size: 12px; }
     .result-note b { color: #343840; }
 
-    .section-head { display: flex; align-items: end; justify-content: space-between; margin: 34px 0 16px; }
     .section-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; letter-spacing: -.03em; }
     .section-title::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: rgba(51, 119, 255, .5); }
-    .legend { color: #9a9ea6; font-size: 11px; }
 
     .masonry {
       display: flex;
@@ -179,9 +166,6 @@
     .visual:hover .bookmark, .visual:focus-within .bookmark { opacity: 1; }
     .visual:hover .bookmark:hover { transform: scale(1.05); }
     .bookmark.saved { color: #fff; background: var(--blue); }
-    .download-button { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; opacity: 0; color: #333842; background: rgba(255,255,255,.9); box-shadow: 0 5px 14px rgba(28,30,40,.12); transition: opacity 150ms ease, transform 150ms ease; }
-    .visual:hover .download-button, .visual:focus-within .download-button { opacity: 1; }
-    .visual:hover .download-button:hover { transform: scale(1.05); }
     .card-body { padding: 10px 5px 18px; }
     .card-body { position: relative; min-height: 34px; }
     .card-body .meta, .card-body p, .card-foot span { display: none; }
@@ -292,17 +276,6 @@
     .detail-page { display: block; width: 100%; min-width: 0; }
     .detail-page .drawer { width: min(1120px, 100%); margin: 0 auto; }
 
-    .config-panel {
-      position: fixed; z-index: 65; right: 28px; top: 86px; display: none; width: 360px; padding: 18px; border: 1px solid #e4e5e8; border-radius: 18px; background: #fff; box-shadow: var(--shadow);
-    }
-    .config-panel.open { display: block; }
-    .config-panel h3 { margin: 0 0 5px; font-size: 16px; }
-    .config-panel > p { margin: 0 0 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .config-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; margin-top: 10px; font-size: 11px; }
-    .config-row select, .config-row input { height: 36px; padding: 0 10px; border: 1px solid #e1e2e6; border-radius: 9px; background: #fff; }
-    .source-list { margin-top: 15px; padding-top: 14px; border-top: 1px solid #ececef; }
-    .source-item { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; color: #60656f; font-size: 11px; }
-    .source-item b { color: var(--ink); }
     html[data-theme="dark"] { color-scheme: dark; }
     html[data-theme="dark"] body { color: #e5e5e5; background: #1a1a1a; }
     html[data-theme="dark"] .category-nav,
@@ -333,16 +306,8 @@
     html[data-theme="dark"] .purpose-tag { color: #b5b5b5; border-color: #404040; background: #262626; }
     html[data-theme="dark"] .region-badge { color: #e5e5e5; border: 1px solid #404040; background: rgba(34,34,34,.92); box-shadow: none; }
     html[data-theme="dark"] .bookmark,
-    html[data-theme="dark"] .download-button { color: #e5e5e5; border: 1px solid #404040; background: rgba(34,34,34,.92); box-shadow: none; }
     html[data-theme="dark"] .bookmark.saved { color: #1a1a1a; border-color: #06b6d4; background: #06b6d4; }
     html[data-theme="dark"] .empty { color: #737373; }
-    html[data-theme="dark"] .config-panel { color: #e5e5e5; border-color: #404040; background: #222; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-    html[data-theme="dark"] .config-panel > p,
-    html[data-theme="dark"] .source-item { color: #8e8e8e; }
-    html[data-theme="dark"] .source-list { border-color: #333; }
-    html[data-theme="dark"] .source-item b { color: #e5e5e5; }
-    html[data-theme="dark"] .config-row select,
-    html[data-theme="dark"] .config-row input { color: #e5e5e5; border-color: #404040; background: #262626; }
     html[data-theme="dark"] .overlay { background: #1a1a1a; }
     html[data-theme="dark"] .drawer { color: #e5e5e5; border-color: #404040; background: #222; }
     html[data-theme="dark"] .drawer-hero { background-color: #262626 !important; }
@@ -376,7 +341,6 @@
       .feature-hero { min-height: 600px; }
       .feature-content { top: 15%; right: 3%; width: 50%; }
       .feature-title { font-size: 34px; }
-      .hero { grid-template-columns: 1fr; }
       .filterbar { overflow-x: auto; }
       .result-note { display: none; }
       .masonry { gap: 12px; }
@@ -389,7 +353,6 @@
       .related-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (hover: none) {
-      .bookmark, .download-button { opacity: 1; }
     }
     @media (max-width: 560px) {
       .category-nav { --category-icon-size: 34px; width: 58px; }
@@ -417,7 +380,7 @@
     .pin-fallback { display: grid; min-height: 150px; width: 100%; padding: 12px; place-items: center; color: var(--ink); text-align: center; }
     .portfolio-detail { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-weight: inherit; }
     .portfolio-detail:hover { text-decoration: underline; }
-    #detailPin[hidden], #detailDownload[hidden] { display: none; }
+    #detailPin[hidden] { display: none; }
     .masonry .card { overflow: hidden; border: 0; box-shadow: none; }
     .masonry .visual { aspect-ratio: 3 / 4; }
     .masonry .visual > img { width: 100%; height: 100%; object-fit: cover; }
@@ -491,6 +454,7 @@
       .top-actions .icon-btn, .top-actions .avatar { width: 34px; height: 34px; }
       .search input { padding-right: 14px; font-size: 14px; }
     }
+    @media (hover: none) { .bookmark { opacity: 1; } }
   </style>
   <meta name="description" content="Kite：探索地区审美与视觉选题的交互展示。" />
   <meta name="theme-color" content="#f1f5f9" />
@@ -506,12 +470,11 @@
     <button class="category-item" data-category="ad" title="广告宣传"><span class="category-icon">▣</span><span>广告宣传</span></button>
     <div class="category-spacer"></div>
     <div class="category-hint">按类别浏览<br>图片与选题</div>
-    <button class="category-item" title="设置"><span class="category-icon">⚙</span></button>
   </aside>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">✦</span><span>Kite<small>VISUAL DISCOVERY</small></span></div>
-    <label class="search"><span class="search-icon">⌕</span><input id="searchInput" aria-label="全局搜索" placeholder="搜索趋势、地区、妆容、动作或直播场景"><span class="search-tip">⌘ K</span></label>
-    <div class="top-actions"><button class="icon-btn" id="quickRefreshButton" title="手动增量更新">↻</button><button class="icon-btn" id="themeButton" title="切换深色模式" aria-label="切换深色模式" aria-pressed="false">☾</button><button class="icon-btn" id="configButton" title="更新配置">⚙</button><button class="icon-btn" id="savedButton" title="收藏">♡</button><span class="avatar">HA</span></div>
+    <label class="search"><span class="search-icon">⌕</span><input id="searchInput" aria-label="全局搜索" placeholder="搜索妆容或地区"><span class="search-tip">⌘ K</span></label>
+    <div class="top-actions"><button class="icon-btn" id="themeButton" title="切换深色模式" aria-label="切换深色模式" aria-pressed="false">☾</button><button class="icon-btn" id="savedButton" title="收藏">♡</button><span class="avatar">HA</span></div>
   </header>
 
   <main class="shell">
@@ -539,223 +502,182 @@
       </nav>
     </section>
 
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Trend discovery · Skeleton preview</p>
-        <h1>从地区审美信号，<br>找到下一款值得做的效果。</h1>
-        <p class="hero-copy">面向创作者的视觉选题工作台。先看地区与用途，再从关键词、来源和 IP 风险判断是否进入选题池。</p>
-      </div>
-      <aside class="update-card">
-        <div class="update-head"><strong>选题源更新</strong><span class="status-dot"></span></div>
-        <div class="update-meta"><span>自动更新<b>每日 08:00</b>北京时间</span><span>最近批次<b>暂无</b>展示环境</span><button class="refresh-btn" id="refreshButton">立即更新</button></div>
-      </aside>
-    </section>
-
     <section class="filterbar results-anchor" id="resultsSection" aria-label="筛选查询区域">
       <span class="all-label">全部</span>
       <button class="active-topic" id="activeTopic" type="button" title="清除当前筛选"></button>
       <div class="filter-control"><select class="filter-select" id="businessFilter" aria-label="业务类型"><option value="all">业务类型：全部</option><option value="domestic">国内</option><option value="international">海外</option></select></div>
-      <div class="filter-control"><select class="filter-select" id="countryFilter" aria-label="地区"><option value="all">地区：全部</option><option>中国大陆</option><option>韩国</option><option>日本</option><option>越南</option><option>待判定</option><option>台湾</option><option>港澳</option><option>印度尼西亚</option><option>泰国</option><option>土耳其</option><option>阿拉伯语地区</option><option>英语地区</option></select></div>
-      <div class="filter-control"><select class="filter-select" id="materialFilter" aria-label="素材类型"><option value="all">素材类型：全部</option><option value="effect">美颜特效</option><option value="ad">广告宣传</option><option value="unclassified">待分类</option></select></div>
+      <div class="filter-control"><select class="filter-select" id="countryFilter" aria-label="地区"><option value="all">地区：全部</option><option>中国大陆</option><option>韩国</option><option>日本</option><option>越南</option><option>台湾</option><option>港澳</option><option>印度尼西亚</option><option>泰国</option><option>土耳其</option><option>阿拉伯语地区</option><option>英语地区</option></select></div>
+      <div class="filter-control"><select class="filter-select" id="materialFilter" aria-label="素材类型"><option value="all">素材类型：全部</option><option value="effect">美颜特效</option><option value="ad">广告宣传</option></select></div>
       <div class="filter-control"><select class="filter-select" id="ratioFilter" aria-label="图片比例"><option value="all">自动</option><option value="9:16">9:16</option><option value="2:3">2:3</option><option value="3:4">3:4</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option></select></div>
       <div class="filter-spacer"></div><span class="result-note">共 <b id="resultCount">17</b> 条</span>
     </section>
 
-    <div class="section-head"><h2 class="section-title">今日新增与精选</h2><span class="legend">同一更新批次内采用稳定随机顺序 · 下次更新前不变化</span></div>
     <section class="masonry" id="cardGrid">
-      <article class="card" data-portfolio-source="CN02" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/963911126514346941/" data-source-title=""
-        data-original-text="清透妆" data-evidence-status="视觉参考" data-search="清透妆容参考 中国大陆 Pinterest 清透妆">
+      <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="3:4"
+        data-source-url="https://www.pinterest.com/pin/963911126514346941/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/963911126514346941/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P06" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/302093087527704090/" data-source-title="Soft face claims | Olive makeup, Sweet makeup, Face aesthetic"
-        data-original-text="핀터레스트 글래스 스킨 메이크업" data-evidence-status="视觉参考" data-search="水光冷调妆 韩国 Pinterest 핀터레스트 글래스 스킨 메이크업">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/302093087527704090/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/302093087527704090/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">水光冷调妆</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">水光冷调妆</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P24" data-market="international" data-region="日本" data-material="effect" data-ratio="3:4"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/593560425908578144/" data-source-title="Himekaji pfp | Coquette instagram highlights, Himekaji hair, Japanese idol"
-        data-original-text="ツヤ肌 メイク画像 ピンタレスト" data-evidence-status="视觉参考" data-search="光泽肌参考 日本 Pinterest ツヤ肌 メイク画像 ピンタレスト">
+      <article class="card" data-market="international" data-region="日本" data-material="effect" data-ratio="3:4"
+        data-source-url="https://www.pinterest.com/pin/593560425908578144/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/593560425908578144/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">光泽肌参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">光泽肌参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P26" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/761249143269326730/" data-source-title="Ulzzang | Dễ thương, Instagram, Girl xinh"
-        data-original-text="trang điểm trong trẻo makeup Pinterest.com" data-evidence-status="视觉参考" data-search="清透妆容参考 越南 Pinterest trang điểm trong trẻo makeup Pinterest.com">
+      <article class="card" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
+        data-source-url="https://www.pinterest.com/pin/761249143269326730/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/761249143269326730/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆容参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P49" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/656399714469977626/" data-source-title="Fotografi estetika"
-        data-original-text="윈터 키스드 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="冬季气色妆 韩国 Pinterest 윈터 키스드 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/656399714469977626/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/656399714469977626/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季气色妆</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季气色妆</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="CN15" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="9:16"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1049409150740689666/" data-source-title=""
-        data-original-text="清透妆" data-evidence-status="视觉参考" data-search="清透人像妆容 中国大陆 Pinterest 清透妆">
+      <article class="card" data-market="domestic" data-region="中国大陆" data-material="effect" data-ratio="9:16"
+        data-source-url="https://www.pinterest.com/pin/1049409150740689666/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1049409150740689666/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透人像妆容</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透人像妆容</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P50" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1113303970616282726/" data-source-title="로맨틱 메이크업 | 한국 결혼 사진, 스튜디오 포즈, 예쁜 메이크업"
-        data-original-text="로지 핑크 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="玫瑰粉妆容 韩国 Pinterest 로지 핑크 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/1113303970616282726/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1113303970616282726/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">玫瑰粉妆容</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">玫瑰粉妆容</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="VN01" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1017461740836117096/" data-source-title=""
-        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="清透美妆参考 越南 Pinterest trang điểm trong trẻo">
+      <article class="card" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
+        data-source-url="https://www.pinterest.com/pin/1017461740836117096/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1017461740836117096/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透美妆参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透美妆参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P52" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1150106823628306091/" data-source-title="Пин на доске Pins by you"
-        data-original-text="메탈릭 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="金属感眼妆 韩国 Pinterest 메탈릭 아이 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/1150106823628306091/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1150106823628306091/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">金属感眼妆</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">金属感眼妆</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="N16" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-topic="kr-winter-2026"
-        data-feature-cover="true" data-source-account="sandiefoodie"
-        data-source-platform="Naver Blog" data-source-url="https://m.blog.naver.com/sandiefoodie/224413315979" data-source-title="W11. [스드메 3탄] 청순/내추럴 메이크업 샵 10곳 정리 | 밝고 맑은 피부 표현 맛집 찾기 | 청담러비 나현 수석부원장 지정"
-        data-original-text="맑은 피부 청순 메이크업" data-evidence-status="视觉参考" data-search="清透妆封面参考 韩国 Naver Blog 맑은 피부 청순 메이크업">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="16:9" data-topic="kr-winter-2026"
+        data-feature-cover="true"
+        data-source-url="https://m.blog.naver.com/sandiefoodie/224413315979">
         <div class="visual photo"><img src="assets/hero/korea-winter-2026-cover.webp" width="1600" height="900" alt="2026年韓國冬季彩妝封面" loading="lazy"><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季彩妆专题封面</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">冬季彩妆专题封面</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P54" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1025061565192554722/" data-source-title="스튜디오 포즈 | 얼굴 참조, 웹사이트 디자인 레이아웃, 이다혜"
-        data-original-text="블러 립 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="晕染唇妆参考 韩国 Pinterest 블러 립 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/1025061565192554722/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1025061565192554722/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">晕染唇妆参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">晕染唇妆参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="VN11" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/604889793750175551/" data-source-title="Save and follow !!!"
-        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="清透妆面近景 越南 Pinterest trang điểm trong trẻo">
+      <article class="card" data-market="international" data-region="越南" data-material="effect" data-ratio="3:4"
+        data-source-url="https://www.pinterest.com/pin/604889793750175551/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/604889793750175551/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆面近景</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">清透妆面近景</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P55" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/930767448266896008/" data-source-title="Just a little beauty moment. ✨  Klasmē, on repeat. | Vivi, Modelos, Pele brilhante"
-        data-original-text="메이크업 화보" data-evidence-status="视觉参考" data-search="美妆画报参考 韩国 Pinterest 메이크업 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/930767448266896008/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/930767448266896008/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">美妆画报参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">美妆画报参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P56" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/1143069949212455804/" data-source-title="หมวยอินเตอร์ | เรฟแต่งหน้ารับปริญญา, เมคอัพ สายฝอ, ความงาม"
-        data-original-text="뷰티 트렌드 뷰티 화보" data-evidence-status="视觉参考" data-search="妆容画报近景 韩国 Pinterest 뷰티 트렌드 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/1143069949212455804/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/1143069949212455804/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆容画报近景</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆容画报近景</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="VN13" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/894105332297523226/" data-source-title=""
-        data-original-text="trang điểm trong trẻo" data-evidence-status="视觉参考" data-search="自然妆容参考 越南 Pinterest trang điểm trong trẻo">
+      <article class="card" data-market="international" data-region="越南" data-material="effect" data-ratio="9:16"
+        data-source-url="https://www.pinterest.com/pin/894105332297523226/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/894105332297523226/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">自然妆容参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">自然妆容参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P57" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/789255903490579322/" data-source-title="Chinese eyes | Chinese face claim aesthetic, Asian features reference, Girl crush makeup"
-        data-original-text="소프트 브라운 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="柔棕眼妆 韩国 Pinterest 소프트 브라운 아이 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/789255903490579322/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/789255903490579322/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">柔棕眼妆</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">柔棕眼妆</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
-      <article class="card" data-portfolio-source="P58" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
-        data-source-platform="Pinterest" data-source-url="https://www.pinterest.com/pin/767371224056589848/" data-source-title="Colorful stickers on face | Face drawing reference with stickers, Korea portrait, Girlypop"
-        data-original-text="메탈릭 아이 메이크업 뷰티 화보" data-evidence-status="视觉参考" data-search="妆面装饰参考 韩国 Pinterest 메탈릭 아이 메이크업 뷰티 화보">
+      <article class="card" data-market="international" data-region="韩国" data-material="effect" data-ratio="3:4" data-topic="kr-winter-2026"
+        data-source-url="https://www.pinterest.com/pin/767371224056589848/">
         <div class="visual photo"><div class="pin-visual"><a class="pin-fallback" data-pin-do="embedPin" data-pin-width="medium" data-pin-terse="true" href="https://www.pinterest.com/pin/767371224056589848/" target="_blank" rel="noopener noreferrer">在 Pinterest 查看图片 ↗</a></div><button class="bookmark" type="button" aria-label="收藏选题">♡</button></div>
-        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆面装饰参考</button></h3></div>
+        <div class="card-body"><h3><button class="portfolio-detail" type="button">妆面装饰参考</button></h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
     </section>
     <template id="placeholderCards">
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-01.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>清透桃粉直播妆</h3></div>
+        <div class="card-body"><h3>清透桃粉直播妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-02.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>多人同步庆祝动效</h3></div>
+        <div class="card-body"><h3>多人同步庆祝动效</h3><div class="card-info"><span class="purpose-tag">动画特效</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-03.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>柔光胶片夜景滤镜</h3></div>
+        <div class="card-body"><h3>柔光胶片夜景滤镜</h3><div class="card-info"><span class="purpose-tag">滤镜色彩</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-04.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>星光欢迎入场特效</h3></div>
+        <div class="card-body"><h3>星光欢迎入场特效</h3><div class="card-info"><span class="purpose-tag">动画特效</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-05.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>复古港风轮廓光</h3></div>
+        <div class="card-body"><h3>复古港风轮廓光</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-06.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>兔耳比心手势触发</h3></div>
+        <div class="card-body"><h3>兔耳比心手势触发</h3><div class="card-info"><span class="purpose-tag">动画特效</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-07.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>珍珠蝴蝶结甜酷妆</h3></div>
+        <div class="card-body"><h3>珍珠蝴蝶结甜酷妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-08.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>粉蓝蝴蝶腮红妆</h3></div>
+        <div class="card-body"><h3>粉蓝蝴蝶腮红妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="中国大陆">
         <div class="visual photo"><img src="assets/domestic/domestic-09.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>松弛高髻粉调妆</h3></div>
+        <div class="card-body"><h3>松弛高髻粉调妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="韩国">
         <div class="visual photo"><img src="assets/hero/korea-winter-2026.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>冬季粉透彩妆参考</h3></div>
+        <div class="card-body"><h3>冬季粉透彩妆参考</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="韩国">
         <div class="visual photo"><img src="assets/korea/korea-01.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>水光冷调爱豆妆</h3></div>
+        <div class="card-body"><h3>水光冷调爱豆妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="日本">
         <div class="visual photo"><img src="assets/japan/japan-01.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>清透粉调长发妆</h3></div>
+        <div class="card-body"><h3>清透粉调长发妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="韩国">
         <div class="visual photo"><img src="assets/korea/korea-02.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>灰粉眼妆与水光唇</h3></div>
+        <div class="card-body"><h3>灰粉眼妆与水光唇</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="韩国">
         <div class="visual photo"><img src="assets/korea/korea-03.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>珍珠光泽宴会妆</h3></div>
+        <div class="card-body"><h3>珍珠光泽宴会妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="韩国">
         <div class="visual photo"><img src="assets/korea/korea-04.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>额间水光闪片妆</h3></div>
+        <div class="card-body"><h3>额间水光闪片妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="日本">
         <div class="visual photo"><img src="assets/japan/japan-02.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>粉调眼妆高马尾</h3></div>
+        <div class="card-body"><h3>粉调眼妆高马尾</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
       <article class="card placeholder-card" data-region="越南">
         <div class="visual photo"><img src="assets/vietnam/vietnam-01.png" alt="" loading="lazy" decoding="async"></div>
-        <div class="card-body"><h3>立体自然肤感妆</h3></div>
+        <div class="card-body"><h3>立体自然肤感妆</h3><div class="card-info"><span class="purpose-tag">美妆</span></div></div>
       </article>
     </template>
-    <div class="empty" id="emptyState"><b>没有符合当前条件的骨架内容</b><br><small>试试清除搜索词或切换地区</small></div>
+    <div class="empty" id="emptyState"><b>没有符合当前条件的展示卡片</b><br><small>试试清除搜索词或切换地区</small></div>
   </main>
-
-  <aside class="config-panel" id="configPanel">
-    <h3>更新与信息源配置</h3><p>骨架演示。真实版本支持按地区维护调研网站/咨询来源与每次输入条数。</p>
-    <label class="config-row"><span>更新频率</span><select><option>每日</option><option>每周</option><option>自定义</option></select></label>
-    <label class="config-row"><span>更新时间</span><input type="time" value="08:00"></label>
-    <label class="config-row"><span>翻译语言</span><select><option>简体中文</option><option>English</option></select></label>
-    <div class="source-list">
-      <b style="font-size:12px">历史来源样本</b>
-      <div class="source-item"><span><b>Naver Blog</b><br>清透妆参考</span><span>1 篇原帖</span></div>
-    </div>
-  </aside>
 
   <div class="overlay" id="detailOverlay">
     <div class="detail-page"><aside class="drawer" role="dialog" aria-label="选题详情">
       <div class="drawer-hero" id="detailHero"><img class="drawer-hero-image" id="detailImage" alt="选题主图"><div id="detailPin" class="pin-visual" hidden></div><button class="drawer-close" id="closeDetail">←</button></div>
       <div class="drawer-body">
-        <div class="detail-toolbar"><span class="detail-region-badge" id="detailRegion">🇰🇷 · kr</span><div class="detail-toolbar-actions"><button class="detail-toolbar-button" id="sourceButton">查看来源 ↗</button><button class="detail-toolbar-button" id="detailDownload">下载 ↓</button></div></div>
+        <div class="detail-toolbar"><span class="detail-region-badge" id="detailRegion">🇰🇷 · kr</span><div class="detail-toolbar-actions"><button class="detail-toolbar-button" id="sourceButton">查看来源 ↗</button></div></div>
         <h2 id="detailTitle">清透水光妆</h2>
 
         <nav class="detail-tabs" role="tablist" aria-label="详情分类">
@@ -766,12 +688,11 @@
 
         <div class="detail-panel active" role="tabpanel" data-detail-panel="analysis">
           <section class="detail-module"><h4>视觉分析</h4><div class="detail-chips"><span>清透妆感</span><span>水光肌</span><span>面部近景</span><span>竖图</span></div><p>主体集中在面部与妆感细节，背景留白，适合拆解为可复用的视觉方向。</p></section>
-          <section class="detail-module"><h4>找图关键词</h4><div class="detail-pair"><span>当地语言原词</span><b id="detailLocalKeywords">물광 쿨톤 아이돌 메이크업</b></div><div class="detail-pair"><span>中文解释</span><b>水光、冷调、爱豆妆</b></div><div class="detail-pair"><span>关键词组合</span><b>水光肌 + 冷调妆容 + 面部近景</b></div></section>
           <section class="detail-module"><h4>IP 与版权</h4><div class="detail-pair"><span>IP 名称</span><b>未识别</b></div><div class="detail-pair"><span>关联依据</span><b>暂无可用依据</b></div><div class="detail-pair"><span>风险程度</span><b><span class="risk-badge risk-medium">中风险</span></b></div><div class="detail-pair"><span>规避提示</span><b>确认图片授权、人物及品牌关联；无法确认时使用自有或已授权素材。</b></div></section>
         </div>
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="source" hidden>
-          <section class="detail-module"><h4 id="detailSourceHeading">来源记录</h4><div class="detail-pair"><span>来源平台</span><b id="detailSourcePlatform">Naver Blog</b></div><div class="detail-pair"><span>原始链接</span><a id="detailSourceLink" href="#" target="_blank" rel="noreferrer">原始链接待接入</a></div><div class="detail-pair"><span>发布账号</span><b id="detailSourceAccount">账号待接入</b></div><div class="detail-pair"><span id="detailSourceTitleLabel">原始标题</span><b id="detailSourceTitle">物料标题待接入</b></div><div class="detail-pair"><span id="detailSourceMailSubjectLabel">邮件主题</span><b id="detailSourceMailSubject">-</b></div><div class="detail-pair"><span>收录日期</span><b id="detailSourceReceived">2026-11-04</b></div><div class="detail-pair"><span>证据状态</span><b id="detailSourceEvidence">视觉参考</b></div><div class="detail-pair"><span>证据说明</span><b id="detailSourceEvidenceNote">来源待接入</b></div></section>
+          <section class="detail-module"><h4 id="detailSourceHeading">来源记录</h4><div class="detail-pair"><span>展示出处</span><a id="detailSourceLink" target="_blank" rel="noopener noreferrer"></a></div><div class="detail-pair"><span>图片说明</span><b id="detailSourceEvidenceNote"></b></div></section>
         </div>
 
         <div class="detail-panel" role="tabpanel" data-detail-panel="copy" hidden>
@@ -783,82 +704,13 @@
   </div>
   <div class="toast" id="toast">已完成</div>
 
-  <script src="pinterest_email_data.js"></script>
   <script>
     const state = { market: 'all', region: 'all', material: 'effect', ratio: 'all', query: '', queryLabel: '', topic: 'all', savedOnly: false };
-    const emailItems = Array.isArray(window.PINTEREST_EMAIL_ITEMS) ? window.PINTEREST_EMAIL_ITEMS : [];
-    const HIDDEN_EMAIL_ITEMS_KEY = 'aesthetic-radar-hidden-pinterest-items';
-    const CONTENT_LABELS_KEY = 'aesthetic-radar-pinterest-content-labels';
-    const REGION_LABELS_KEY = 'aesthetic-radar-pinterest-region-labels';
-    function getHiddenEmailItems() {
-      try {
-        const value = JSON.parse(localStorage.getItem(HIDDEN_EMAIL_ITEMS_KEY) || '[]');
-        return new Set(Array.isArray(value) ? value : []);
-      } catch (error) { return new Set(); }
-    }
-    let hiddenEmailItems = getHiddenEmailItems();
-    function getContentLabels() {
-      try {
-        const value = JSON.parse(localStorage.getItem(CONTENT_LABELS_KEY) || '{}');
-        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-      } catch (error) { return {}; }
-    }
-    let contentLabels = getContentLabels();
-    function getRegionLabels() {
-      try {
-        const value = JSON.parse(localStorage.getItem(REGION_LABELS_KEY) || '{}');
-        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-      } catch (error) { return {}; }
-    }
-    let regionLabels = getRegionLabels();
-    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aesthetic-radar-sync') : null;
     const cardGrid = document.getElementById('cardGrid');
     const overlay = document.getElementById('detailOverlay');
     const toast = document.getElementById('toast');
     const themeButton = document.getElementById('themeButton');
-    let activeCard = null;
     function notify(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1500); }
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-    }
-    function formatEmailTime(value) {
-      if (!value) return '时间待接入';
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return value;
-      return date.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-    }
-    function addEmailCards() {
-      if (!cardGrid || !emailItems.length) return;
-      const fragment = document.createDocumentFragment();
-      emailItems.forEach((item, index) => {
-        if (hiddenEmailItems.has(item.pin_id)) return;
-        const title = `Pinterest 推荐图 ${String(index + 1).padStart(2, '0')}`;
-        const card = document.createElement('article');
-        const material = contentLabels[item.pin_id] || 'unclassified';
-        const sourceRegion = regionLabels[item.pin_id] || (item.region && item.region !== '待判定' ? item.region : '待判定');
-        card.className = 'card email-card';
-        card.dataset.market = item.market || 'international';
-        card.dataset.region = sourceRegion;
-        card.dataset.material = material;
-        card.dataset.reviewComplete = String(material !== 'unclassified' && sourceRegion !== '待判定');
-        card.dataset.ratio = item.ratio === 'portrait' ? '3:4' : item.ratio === 'landscape' ? '16:9' : item.ratio || '3:4';
-        card.dataset.search = `${title} ${item.collection_title || ''} Pinterest ${item.pin_id || ''} ${sourceRegion} 视觉参考`.toLowerCase();
-        card.dataset.sourceUrl = item.source_url || '';
-        card.dataset.emailCard = 'true';
-        card.dataset.noPinTitle = 'true';
-        card.dataset.originalText = '';
-        card.dataset.emailSubject = item.email_subject || '';
-        card.dataset.emailReceivedAt = item.email_received_at || '';
-        card.dataset.sourceAccount = item.source_account || 'recommendations@discover.pinterest.com';
-        card.dataset.evidenceStatus = item.evidence_status || '视觉参考';
-        card.dataset.evidenceNote = item.evidence_note || '来自 Pinterest 推荐邮件，待人工复核。';
-        card.dataset.pinId = item.pin_id || '';
-        card.innerHTML = `<div class="visual photo"><img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(title)}"><span class="art-label">Pinterest 视觉参考</span><button class="bookmark" type="button">♡</button></div><div class="card-body"><div class="meta"><span class="tag region">${escapeHtml(sourceRegion)}</span><span class="tag">Pinterest 邮件</span><span class="tag evidence">视觉参考</span></div><h3>${escapeHtml(title)}</h3><p>来自 Pinterest 推荐邮件；需完成人工一级类别与来源地区标注后进入前台。</p><div class="card-foot"><span>原创示意 · 演示数据</span><button class="open-detail" type="button">查看选题 →</button></div></div>`;
-        fragment.append(card);
-      });
-      cardGrid.prepend(fragment);
-    }
-    addEmailCards();
     const cards = [...cardGrid.querySelectorAll('.card')];
     const placeholders = [...document.getElementById('placeholderCards').content.children];
     function applyTheme(theme, persist = true) {
@@ -880,7 +732,6 @@
         '日本': '🇯🇵 · jp',
         '越南': '🇻🇳 · vn',
         '欧美': '🌍 · eu/us',
-        '待判定': '🌐 · pending',
       }[region] || '🌐 · --';
     }
     function syncFeatureControls() {
@@ -938,16 +789,6 @@
       scrollToResults();
       notify('已打开韩国冬季彩妆专题');
     }
-    function getPurpose(card) {
-      const title = card.querySelector('h3')?.textContent || '';
-      if (card.dataset.material === 'unclassified') return '待分类';
-      if (card.dataset.material === 'ad') return '广告宣传';
-      if (/广告|海报/.test(title)) return '广告海报';
-      if (/优惠券/.test(title)) return '优惠券设计';
-      if (/动效|手势|动作|入场/.test(title)) return '动画特效';
-      if (/滤镜|胶片|樱花/.test(title)) return '滤镜色彩';
-      return '美妆';
-    }
     function activateDetailTab(tabName) {
       document.querySelectorAll('[data-detail-tab]').forEach(button => {
         const active = button.dataset.detailTab === tabName;
@@ -960,48 +801,18 @@
         panel.hidden = !active;
       });
     }
-    function downloadCard(card) {
-      const image = card.querySelector('.visual img');
-      if (!image) { notify('该卡片暂无可下载图片'); return; }
-      const link = document.createElement('a');
-      link.href = image.getAttribute('src');
-      link.download = `${card.querySelector('h3')?.textContent || '选题图片'}.png`;
-      link.click();
-      notify('已发起下载');
-    }
     [...cards, ...placeholders].forEach(card => {
       const visual = card.querySelector('.visual');
-      const body = card.querySelector('.card-body');
-      if (!visual || !body) return;
+      if (!visual) return;
       const regionBadge = document.createElement('span');
       regionBadge.className = 'region-badge';
       regionBadge.textContent = formatRegion(card.dataset.region);
       visual.prepend(regionBadge);
-      const image = visual.querySelector('img');
-      if (image && !card.classList.contains('placeholder-card')) image.alt = `${card.dataset.region || '地区'}图片`;
-      card.dataset.sourceLabel = card.dataset.sourceLabel || card.querySelector('.card-foot span')?.textContent || '来源待接入';
-      card.dataset.originalText = card.dataset.originalText || (card.dataset.noPinTitle === 'true' ? '' : card.querySelector('[lang]')?.textContent || card.querySelector('h3')?.textContent || '');
-      card.dataset.emptyData = image || visual.querySelector('.pin-visual') ? 'false' : 'true';
-      card.querySelectorAll('.art-label, .tag.evidence, .open-detail, .card-foot').forEach(node => node.remove());
-      const downloadButton = document.createElement('button');
-      downloadButton.className = 'download-button';
-      downloadButton.type = 'button';
-      downloadButton.title = '下载图片';
-      downloadButton.textContent = '↓';
-      downloadButton.onclick = event => { event.stopPropagation(); downloadCard(card); };
-      if (!card.dataset.portfolioSource && !card.classList.contains('placeholder-card')) visual.append(downloadButton);
-      const info = document.createElement('div');
-      info.className = 'card-info';
-      const purpose = document.createElement('span');
-      purpose.className = 'purpose-tag';
-      purpose.textContent = getPurpose(card);
-      info.append(purpose);
-      body.append(info);
     });
     function filterCards() {
       let count = 0;
       cards.forEach(card => {
-        const visible = card.dataset.emptyData !== 'true' && (!card.dataset.emailCard || (!hiddenEmailItems.has(card.dataset.pinId) && card.dataset.reviewComplete === 'true')) && (state.market === 'all' || card.dataset.market === state.market) && (state.region === 'all' || card.dataset.region === state.region) && (state.material === 'all' || (card.dataset.material || 'effect') === state.material) && (state.ratio === 'all' || (card.dataset.ratio || '3:4') === state.ratio) && (state.topic === 'all' || card.dataset.topic === state.topic) && (!state.query || card.dataset.search.toLowerCase().includes(state.query)) && (!state.savedOnly || card.querySelector('.bookmark').classList.contains('saved'));
+        const visible = (state.market === 'all' || card.dataset.market === state.market) && (state.region === 'all' || card.dataset.region === state.region) && (state.material === 'all' || (card.dataset.material || 'effect') === state.material) && (state.ratio === 'all' || (card.dataset.ratio || '3:4') === state.ratio) && (state.topic === 'all' || card.dataset.topic === state.topic) && (!state.query || (card.querySelector('h3').textContent + ' ' + card.dataset.region).toLowerCase().includes(state.query)) && (!state.savedOnly || card.querySelector('.bookmark').classList.contains('saved'));
         card.style.display = visible ? 'block' : 'none';
         if (visible) count++;
       });
@@ -1069,42 +880,20 @@
     document.getElementById('ratioFilter').addEventListener('change', e => { state.ratio = e.target.value; filterCards(); });
     document.querySelectorAll('.bookmark').forEach(btn => btn.onclick = e => { e.stopPropagation(); btn.classList.toggle('saved'); btn.textContent = btn.classList.contains('saved') ? '♥' : '♡'; notify(btn.classList.contains('saved') ? '已收藏这个选题' : '已取消收藏'); });
     function openDetail(card) {
-      activeCard = card;
       const pin = card.querySelector('.pin-visual');
       const img = pin ? null : card.querySelector('.visual img');
-      document.getElementById('detailDownload').hidden = Boolean(card.dataset.portfolioSource);
       const title = card.querySelector('h3')?.textContent || '选题';
       const region = card.dataset.region || '地区待补';
       const displayRegion = formatRegion(region);
-      const isEmailCard = card.dataset.emailCard === 'true';
-      const isPinterest = card.dataset.sourcePlatform === 'Pinterest' || isEmailCard;
-      const hasArticle = card.dataset.sourcePlatform === 'Naver Blog';
-      const sourcePlatform = card.dataset.sourcePlatform || (isPinterest ? 'Pinterest' : 'Kite · 原创示意');
-      document.getElementById('detailSourceHeading').textContent = hasArticle ? '专题原文' : '来源记录';
-      const localKeywords = card.dataset.originalText || { '韩国': '물광 쿨톤 아이돌 메이크업', '日本': '透明感 メイク ソフトフォーカス', '欧美': 'natural skin dimensional contour', '中国大陆': '清透桃粉 近景直播妆' }[region] || title;
       document.getElementById('detailTitle').textContent = title;
       document.getElementById('detailRegion').textContent = displayRegion;
-      document.getElementById('detailLocalKeywords').textContent = localKeywords;
-      document.getElementById('detailSourcePlatform').textContent = sourcePlatform;
-      document.getElementById('detailSourceTitleLabel').textContent = isPinterest ? 'Pin 标题' : '原始标题';
-      document.getElementById('detailSourceTitle').textContent = card.dataset.sourceTitle || (isPinterest ? '—' : card.dataset.originalText || title);
-      document.getElementById('detailSourceMailSubjectLabel').style.display = isEmailCard ? '' : 'none';
-      document.getElementById('detailSourceMailSubject').style.display = isEmailCard ? '' : 'none';
-      document.getElementById('detailSourceMailSubject').textContent = isPinterest ? (card.dataset.emailSubject || '-') : '';
+      const isPin = Boolean(pin);
+      document.getElementById('detailSourceHeading').textContent = isPin ? '图片出处' : '专题参考';
       const sourceLink = document.getElementById('detailSourceLink');
-      sourceLink.textContent = card.dataset.sourceUrl ? '打开原文 ↗' : '—';
-      if (card.dataset.sourceUrl) {
-        sourceLink.href = card.dataset.sourceUrl;
-      } else {
-        sourceLink.removeAttribute('href');
-      }
-      document.getElementById('detailSourceAccount').textContent = card.dataset.sourceAccount || '账号待接入';
-      document.getElementById('detailSourceReceived').textContent = card.dataset.sourceCollectedAt || (card.dataset.emailReceivedAt ? formatEmailTime(card.dataset.emailReceivedAt) : '—');
-      document.getElementById('detailSourceEvidence').textContent = card.dataset.evidenceStatus || '待验证';
-      document.getElementById('detailSourceEvidenceNote').textContent = card.dataset.evidenceNote || (isPinterest ? 'Pinterest 官方嵌入。地区表示展示分组。' : '专题封面为作者创作。Naver Blog 原帖提供清透妆参考。');
+      sourceLink.href = card.dataset.sourceUrl;
+      sourceLink.textContent = isPin ? '在 Pinterest 查看图片 ↗' : '查看参考原帖 ↗';
+      document.getElementById('detailSourceEvidenceNote').textContent = isPin ? 'Pinterest 官方嵌入' : '专题封面由 Hana 创作';
       activateDetailTab('analysis');
-      const detailHero = document.getElementById('detailHero');
-      const detailImage = document.getElementById('detailImage');
       const detailPin = document.getElementById('detailPin');
       detailPin.hidden = !pin;
       detailPin.replaceChildren();
@@ -1164,64 +953,27 @@
     };
     cards.forEach(card => {
       card.querySelector('.visual').onclick = e => { if (!e.target.closest('.bookmark, .pin-visual')) openDetail(card); };
-      const detailButton = card.querySelector('.portfolio-detail, .open-detail');
-      if (detailButton) detailButton.onclick = () => openDetail(card);
+      card.querySelector('.portfolio-detail').onclick = () => openDetail(card);
     });
     document.getElementById('closeDetail').onclick = () => overlay.classList.remove('open');
     overlay.onclick = e => { if (e.target === overlay) overlay.classList.remove('open'); };
     document.getElementById('savedButton').onclick = e => { state.savedOnly = !state.savedOnly; e.currentTarget.style.color = state.savedOnly ? '#3377ff' : ''; e.currentTarget.textContent = state.savedOnly ? '♥' : '♡'; filterCards(); notify(state.savedOnly ? '只看已收藏选题' : '已显示全部选题'); };
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.onclick = () => { btn.classList.toggle('selected'); notify(btn.classList.contains('selected') ? '已加入演示筛选条件' : '已移除演示筛选条件'); });
-    document.getElementById('configButton').onclick = () => document.getElementById('configPanel').classList.toggle('open');
     themeButton.onclick = () => {
       const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(nextTheme);
       notify(nextTheme === 'dark' ? '已切换深色模式' : '已切换浅色模式');
     };
-    const triggerRefresh = () => notify('展示版暂未接入自动采集');
-    document.getElementById('refreshButton').onclick = triggerRefresh;
-    document.getElementById('quickRefreshButton').onclick = triggerRefresh;
-    document.getElementById('detailDownload').onclick = () => { if (activeCard) downloadCard(activeCard); };
     document.getElementById('sourceButton').onclick = () => activateDetailTab('source');
     document.querySelectorAll('[data-detail-tab]').forEach(button => {
       button.onclick = () => activateDetailTab(button.dataset.detailTab);
     });
     document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); } if (e.key === 'Escape') overlay.classList.remove('open'); });
     window.addEventListener('resize', layoutMasonry);
-    function syncEmailVisibility(showNotice = false) {
-      hiddenEmailItems = getHiddenEmailItems();
-      filterCards();
-      if (showNotice) notify('素材管理变更已同步');
-    }
-    function syncClassification(showNotice = false) {
-      contentLabels = getContentLabels();
-      regionLabels = getRegionLabels();
-      cards.filter(card => card.dataset.emailCard === 'true').forEach(card => {
-        const item = emailItems.find(entry => entry.pin_id === card.dataset.pinId);
-        const sourceRegion = regionLabels[card.dataset.pinId] || (item?.region && item.region !== '待判定' ? item.region : '待判定');
-        card.dataset.material = contentLabels[card.dataset.pinId] || 'unclassified';
-        card.dataset.region = sourceRegion;
-        card.dataset.reviewComplete = String(card.dataset.material !== 'unclassified' && sourceRegion !== '待判定');
-        const regionBadge = card.querySelector('.region-badge');
-        if (regionBadge) regionBadge.textContent = formatRegion(sourceRegion);
-        const purpose = card.querySelector('.purpose-tag');
-        if (purpose) purpose.textContent = getPurpose(card);
-      });
-      filterCards();
-      if (showNotice) notify('人工标签已同步');
-    }
-    window.addEventListener('storage', event => {
-      if (event.key === HIDDEN_EMAIL_ITEMS_KEY) syncEmailVisibility(true);
-      if (event.key === CONTENT_LABELS_KEY || event.key === REGION_LABELS_KEY) syncClassification(true);
-    });
-    window.addEventListener('pageshow', () => { syncEmailVisibility(false); syncClassification(false); });
-    if (syncChannel) syncChannel.addEventListener('message', event => {
-      if (event.data?.type === 'hidden-items-updated') syncEmailVisibility(true);
-      if (event.data?.type === 'classification-updated') syncClassification(true);
-    });
+
     syncCategoryControls();
     syncMarketControls();
     filterCards();
-    if (location.hash === '#detail') openDetail(cards.find(card => card.dataset.portfolioSource) || cards[0]);
+    if (location.hash === '#detail') openDetail(cards.find(card => card.dataset.featureCover === 'true') || cards[0]);
   </script>
   <script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
 </body>
