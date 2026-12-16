@@ -81,6 +81,9 @@
     .feature-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
     .feature-content { position: absolute; z-index: 2; top: 20%; right: 7%; width: min(34%, 520px); color: #15171c; }
     .feature-kicker { display: block; margin-bottom: 16px; font-size: 12px; font-weight: 750; letter-spacing: .06em; }
+    .feature-demo { display: inline-block; margin: 0 0 9px; padding: 4px 9px; border-radius: 999px; background: #fff; color: #405496; font-size: 11px; font-weight: 700; }
+    .feature-credit { margin: 9px 0 0; color: #354362; font-size: 12px; line-height: 1.5; }
+    .feature-credit a { color: inherit; overflow-wrap: anywhere; text-underline-offset: 2px; }
     .feature-title-button { display: block; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
     .feature-title { margin: 0; font-size: 52px; font-weight: 760; line-height: 1.08; letter-spacing: 0; }
     .feature-title-button:hover .feature-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
@@ -515,10 +518,12 @@
     <section class="feature-hero" aria-labelledby="featureTitle">
       <img class="feature-hero-image" src="assets/hero/korea-winter-2026-cover.webp" width="1600" height="900" alt="2026年韓國冬季彩妝封面" fetchpriority="high">
       <div class="feature-content">
+        <span class="feature-demo">演示模式 · Demo显示</span>
         <span class="feature-kicker">定时搜寻海外审美趋势，打造流行视觉效果</span>
         <button class="feature-title-button" id="featureTitleButton" type="button" aria-label="查看韩国冬季彩妆专题">
           <h1 class="feature-title" id="featureTitle">🇰🇷 2026年冬季<br>五大彩妝趨勢</h1>
         </button>
+        <p class="feature-credit">made by Hana · 使用请联系 <a href="mailto:heejju0103@126.com">heejju0103@126.com</a></p>
         <div class="feature-meta" aria-label="专题标签"><span>清透底妆</span><span>水光肤感</span><span>柔棕眼妆</span></div>
         <div class="feature-actions">
           <button class="feature-primary" id="featureExploreButton" type="button">查看专题图片 →</button>
